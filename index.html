@@ -790,11 +790,11 @@
   <div class="marquee-track">
     <span>بوسترات فنية</span>
     <span>◆</span>
-    <span>تصاميم حصرية</span>
+    <span>اختيارات فنية</span>
     <span>◆</span>
-    <span>جودة عالية</span>
+    <span>فن على جدرانك</span>
     <span>◆</span>
-    <span>توصيل سريع</span>
+    <span>اطلب عبر واتساب</span>
     <span>◆</span>
     <span>70 درهم فقط</span>
     <span>◆</span>
@@ -802,15 +802,15 @@
     <span>◆</span>
     <span>ART PRINTS</span>
     <span>◆</span>
-    <span>UNIQUE DESIGNS</span>
+    <span>ART FOR YOUR SPACE</span>
     <span>◆</span>
     <span>بوسترات فنية</span>
     <span>◆</span>
-    <span>تصاميم حصرية</span>
+    <span>اختيارات فنية</span>
     <span>◆</span>
-    <span>جودة عالية</span>
+    <span>فن على جدرانك</span>
     <span>◆</span>
-    <span>توصيل سريع</span>
+    <span>اطلب عبر واتساب</span>
     <span>◆</span>
     <span>70 درهم فقط</span>
     <span>◆</span>
@@ -818,7 +818,7 @@
     <span>◆</span>
     <span>ART PRINTS</span>
     <span>◆</span>
-    <span>UNIQUE DESIGNS</span>
+    <span>ART FOR YOUR SPACE</span>
     <span>◆</span>
   </div>
 </div>
@@ -852,8 +852,8 @@
   <div class="features-grid">
     <div class="feature-card" style="transition-delay:0.1s">
       <span class="feature-icon">🖨️</span>
-      <h3 class="feature-title">طباعة عالية الجودة</h3>
-      <p class="feature-text">نستخدم أفضل تقنيات الطباعة لضمان ألوان زاهية وتفاصيل حادة تدوم طويلاً</p>
+      <h3 class="feature-title">لمسة فنية لجدرانك</h3>
+      <p class="feature-text">اختر بوستراً من المجموعة وأضف لمسة تعبّر عن ذوقك واهتماماتك</p>
     </div>
     <div class="feature-card" style="transition-delay:0.2s">
       <span class="feature-icon">💰</span>
@@ -862,13 +862,13 @@
     </div>
     <div class="feature-card" style="transition-delay:0.3s">
       <span class="feature-icon">🚀</span>
-      <h3 class="feature-title">توصيل سريع</h3>
-      <p class="feature-text">نوصل إلى جميع مدن المغرب بسرعة وأمان حتى يصلك بوستيرك في أحسن حال</p>
+      <h3 class="feature-title">طلب مباشر</h3>
+      <p class="feature-text">تواصل معنا عبر واتساب للاستفسار عن البوستر الذي اخترته وإرسال طلبك</p>
     </div>
     <div class="feature-card" style="transition-delay:0.4s">
       <span class="feature-icon">🎨</span>
-      <h3 class="feature-title">تصاميم حصرية</h3>
-      <p class="feature-text">كولكشن متجددة من الأنيمي، الرياضة، المسلسلات، الموسيقى والأستيتيك</p>
+      <h3 class="feature-title">مجموعة متنوعة</h3>
+      <p class="feature-text">تضم المجموعة اختيارات من الأنمي والرياضة والمسلسلات والموسيقى</p>
     </div>
   </div>
 </section>
@@ -882,7 +882,7 @@
   <div class="contact-grid">
     <div class="contact-info">
       <h2>اطلب بوستيرك الآن</h2>
-      <p>تواصل معنا عبر واتساب أو إنستغرام لطلب أي بوستير من مجموعتنا. الرد سريع والتوصيل مضمون.</p>
+      <p>تواصل معنا عبر واتساب أو إنستغرام للاستفسار عن أي بوستر وإرسال طلبك.</p>
       <div class="contact-links">
         <a href="https://wa.me/212658836033" target="_blank" rel="noopener noreferrer" class="contact-link">
           <span class="contact-link-icon">📱</span>
@@ -915,10 +915,8 @@
         </a>
       </div>
       <div style="margin-top:1.5rem; padding:1.5rem; border:1px solid rgba(232,200,122,0.1); text-align:center;">
-        <p style="font-size:0.8rem; color:var(--muted); line-height:1.8;">
-          🕐 ساعات العمل: يومياً 9ص – 10م<br>
-          📦 الشحن: جميع مدن المغرب<br>
-          💳 الدفع: عند الاستلام
+        <p style="font-size:0.85rem; color:var(--muted); line-height:1.8;">
+          اختر البوستر الذي يعجبك، ثم تواصل معنا عبر واتساب لتأكيد طلبك.
         </p>
       </div>
     </div>
@@ -1020,7 +1018,7 @@
       card.innerHTML = `
         ${p.isNew ? '<span class="new-badge">NEW</span>' : ''}
         <div class="poster-img-wrap">
-          <img src="${p.img.replace('.png', '.webp')}" data-fallback="${p.img}" alt="بوستر ${p.name}" loading="lazy" decoding="async">
+          <img src="${p.img}" alt="بوستر ${p.name}" loading="lazy" decoding="async">
           <div class="poster-overlay">
             <button class="quick-buy" type="button">عرض التفاصيل</button>
           </div>
@@ -1033,12 +1031,6 @@
           <div class="poster-price">${p.price}</div>
         </div>
       `;
-      const cardImage = card.querySelector('img');
-      cardImage.addEventListener('error', () => {
-        if (cardImage.dataset.fallback && cardImage.src !== cardImage.dataset.fallback) {
-          cardImage.src = cardImage.dataset.fallback;
-        }
-      });
       card.querySelector('.quick-buy').addEventListener('click', event => {
         event.stopPropagation();
         openModal(p.id, event.currentTarget);
@@ -1081,11 +1073,7 @@
     if (!p) return;
     lastFocusedElement = trigger;
     const modalImage = document.getElementById('modalImg');
-    modalImage.onerror = () => {
-      modalImage.onerror = null;
-      modalImage.src = p.img;
-    };
-    modalImage.src = p.img.replace('.png', '.webp');
+    modalImage.src = p.img;
     modalImage.alt = `بوستر ${p.name}`;
     document.getElementById('modalTitle').textContent = p.name;
     document.getElementById('modalCat').textContent = p.catLabel;
