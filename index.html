@@ -280,14 +280,14 @@ a{color:inherit}button{font:inherit}
  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  var coarse=window.matchMedia("(pointer: coarse)").matches;
  var lowPower=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.connection&&navigator.connection.saveData);
- var motionOK=!reduced&&!lowPower;
+ var motionOK=!reduced;
  var topbar=document.getElementById("topbar");
  var ticking=false;
  function scrollUpdate(){
   if(!ticking){requestAnimationFrame(function(){
    topbar.classList.toggle("is-scrolled",window.scrollY>36);
    var stage=document.getElementById("heroStage");
-   if(stage&&motionOK&&window.innerWidth>720){
+   if(stage&&motionOK&&!lowPower){
     var r=stage.getBoundingClientRect();
     var p=Math.max(-1,Math.min(1,(r.top+r.height*.5-window.innerHeight*.5)/window.innerHeight));
     var depth=window.innerWidth>720?14:5;
@@ -360,7 +360,7 @@ a{color:inherit}button{font:inherit}
     if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();var current=parseFloat(frame.dataset.angle||"0");var next=current+(e.key==="ArrowLeft"?-3:3);frame.dataset.angle=String(Math.max(-12,Math.min(12,next)));setAngle(next);}
     if(e.key==="Home"){frame.dataset.angle="0";setAngle(0);}
    });
-   if(!coarse){
+   if(!coarse&&!lowPower){
     frame.addEventListener("pointermove",function(e){
      if(e.pointerType!=="mouse"||pointerId!==null)return;
      var r=frame.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;
