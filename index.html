@@ -278,7 +278,7 @@ a{color:inherit}button{font:inherit}
 <header class="topbar" id="topbar">
  <a class="brand" href="#home" aria-label="Ta3liii9a home">Ta3liii9a<span>.</span></a>
  <nav class="navlinks" aria-label="التنقل الرئيسي">
-  <a href="#gallery">المعرض</a><a href="#story">الفكرة</a><a href="#contact">تواصل</a>
+  <a href="#gallery">الأعمال</a><a href="#contact">تواصل</a>
   <a class="nav-order" href="https://wa.me/212658836033?text=مرحبا،%20أريد%20الاستفسار%20عن%20بوسترات%20Ta3liii9a" target="_blank" rel="noopener noreferrer">اطلب الآن ↗</a>
  </nav>
 </header>
@@ -389,7 +389,7 @@ a{color:inherit}button{font:inherit}
      var center=(local.top+local.height*.5-window.innerHeight*.5)/window.innerHeight;
      frame.style.setProperty("--card-depth",(cardDepths[index]+(1-Math.min(1,Math.abs(center)))*18)+"px");
      frame.style.setProperty("--card-yaw",((index%2===0?1:-1)*(progress-.5)*3)+"deg");
-     frame.style.setProperty("--card-pitch",(center*-1.2)+"deg");
+     frame.style.setProperty("--card-pitch",(center*-1.2)+"deg");card.classList.toggle("is-in-focus",Math.abs(center)<.52);
     });
    }
    ticking=false;
