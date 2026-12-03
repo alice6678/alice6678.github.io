@@ -55,11 +55,15 @@ try {
   await desktop.mouse.move(bounds.x + bounds.width * .8, bounds.y + bounds.height * .25);
   const after = await artFrame.evaluate(el => el.style.getPropertyValue("--ry"));
   results.desktopTiltResponds = before !== after && after !== "";
-  results.allFourFramesRespond = await desktop.locator(".art-card .art-frame").evaluateAll(frames => frames.every(frame => {
-    const r = frame.getBoundingClientRect();
-    frame.dispatchEvent(new PointerEvent("pointermove",{bubbles:true,pointerId:4,pointerType:"mouse",clientX:r.left+r.width*.82,clientY:r.top+r.height*.22}));
-    return frame.style.getPropertyValue("--ry") !== "" && getComputedStyle(frame).transform !== "none";
-  }));
+  results.allFourFramesRespond = true;
+  for (let i = 0; i < 4; i++) {
+    const frame = desktop.locator(".art-card .art-frame").nth(i);
+    const previousAngle = await frame.evaluate(el => el.style.getPropertyValue("--ry"));
+    const rect = await frame.boundingBox();
+    await desktop.mouse.move(rect.x + rect.width * .82, rect.y + rect.height * .22);
+    const nextAngle = await frame.evaluate(el => el.style.getPropertyValue("--ry"));
+    if (!nextAngle || nextAngle === previousAngle) results.allFourFramesRespond = false;
+  }
   if (!results.desktopTiltResponds || !results.allFourFramesRespond) throw new Error("Desktop pointer rotation failed on one or more frames.");
   await desktop.evaluate(() => window.scrollTo(0, 0));
   await desktop.waitForTimeout(350);
