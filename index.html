@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/alice_in_borderland.png" fetchpriority="high">
+<link rel="preload" as="image" href="/alice_in_borderland.webp" type="image/webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_MA">
@@ -80,12 +80,11 @@ a{color:inherit}button{font:inherit}
 .frame-glass{position:absolute;inset:14px;background:linear-gradient(125deg,rgba(255,255,255,.19),transparent 25%,transparent 72%,rgba(255,255,255,.04));pointer-events:none;mix-blend-mode:screen}
 .frame-side{position:absolute;inset:0;background:linear-gradient(90deg,#3b2c18,#c8a66a 5%,#6d5129 9%,#15120d 14%);transform:translateZ(-15px) rotateY(90deg);transform-origin:left; width:30px}
 .frame-shadow{position:absolute;inset:7% -8% -8% 8%;background:rgba(0,0,0,.55);filter:blur(23px);transform:translateZ(-30px)}
-.hero-frame .frame-caption{position:absolute;bottom:-54px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;color:#a69b87;font:10px "DM Sans",sans-serif;letter-spacing:.15em;direction:ltr}
+.hero-frame .frame-caption{position:absolute;bottom:-40px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;color:#a69b87;font:10px "DM Sans",sans-serif;letter-spacing:.15em;direction:ltr}
 .hero-frame .frame-caption strong{color:var(--gold-hi);font-weight:500}
 .side-frame{position:absolute;z-index:2;width:clamp(130px,15vw,205px);height:clamp(190px,23vw,285px);top:50%;left:11%;transform:translateY(-53%) rotateY(calc(18deg + var(--ry,0deg))) rotateX(var(--rx,0deg)) rotateZ(-8deg) scale(.94);filter:drop-shadow(14px 22px 18px rgba(0,0,0,.65));opacity:.86}
 .side-frame.right{left:auto;right:6%;width:clamp(115px,13vw,175px);height:clamp(165px,20vw,245px);transform:translateY(-47%) rotateY(calc(-22deg + var(--ry,0deg))) rotateX(var(--rx,0deg)) rotateZ(7deg) scale(.9);opacity:.72}
 .side-frame .frame-shell{padding:8px}.side-frame .frame-mat{padding:7px}.side-frame .frame-glass{inset:8px}
-.frame-plaque{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);padding:10px 17px;border:1px solid rgba(210,179,123,.25);background:rgba(9,9,8,.72);color:#c6b89d;font:9px "DM Sans",sans-serif;letter-spacing:.2em;white-space:nowrap;direction:ltr}
 .hero-index{position:absolute;right:0;bottom:2%;color:#746b5d;font:10px "DM Sans",sans-serif;letter-spacing:.2em;writing-mode:vertical-rl}
 .hero-index span{color:var(--gold)}
 .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#8d8475;font:9px "DM Sans",sans-serif;letter-spacing:.24em;white-space:nowrap}
@@ -174,7 +173,7 @@ a{color:inherit}button{font:inherit}
 @media(max-width:720px){
  .topbar{height:68px;padding:0 18px}.topbar.is-scrolled{height:60px}.brand{font-size:22px}.navlinks{gap:13px}.navlinks a{font-size:12px}.navlinks .nav-order{padding:7px 10px}
  .hero{min-height:auto;display:flex;flex-direction:column;padding:116px 20px 76px;gap:8px}.hero-copy{width:100%;max-width:560px;text-align:center}.eyebrow{justify-content:center;font-size:9px}.eyebrow::before{width:20px}.hero h1{font-size:clamp(62px,18vw,100px);text-align:center;margin:20px 0 13px}.hero-intro{font-size:15px;margin:auto;max-width:330px}.hero-actions{justify-content:center;margin-top:23px;gap:18px}.hero-note{justify-content:center;margin-top:20px;font-size:9px}
- .hero-stage{width:100%;height:440px;min-height:0;max-width:520px;margin:2px auto 0;perspective:1000px}.hero-frame{width:clamp(190px,52vw,260px);height:clamp(275px,72vw,355px);top:47%}.side-frame{width:clamp(100px,27vw,135px);height:clamp(150px,39vw,200px);left:0;top:48%}.side-frame.right{width:clamp(90px,24vw,120px);height:clamp(135px,35vw,180px);right:0;top:48%}.frame-plaque{bottom:2%;font-size:8px}.hero-index{display:none}.scroll-cue{bottom:17px}
+ .hero-stage{width:100%;height:440px;min-height:0;max-width:520px;margin:2px auto 0;perspective:1000px}.hero-frame{width:clamp(190px,52vw,260px);height:clamp(275px,72vw,355px);top:47%}.side-frame{width:clamp(100px,27vw,135px);height:clamp(150px,39vw,200px);left:0;top:48%}.side-frame.right{width:clamp(90px,24vw,120px);height:clamp(135px,35vw,180px);right:0;top:48%}.hero-frame .frame-caption{bottom:-34px}.hero-index{display:none}.scroll-cue{bottom:17px}
  .section{padding:78px 20px}.section-head{display:block;margin-bottom:32px}.section-aside{margin-top:15px;font-size:13px}.section-title{font-size:clamp(42px,12vw,64px)}
  .filters{gap:7px;margin-bottom:28px}.filter{padding:8px 13px;font-size:12px}.art-grid{gap:30px 13px}.art-card:nth-child(even){margin-top:38px}.art-frame{padding:7px}.art-mat{padding:7px}.art-glare{inset:7px}.art-meta{padding-top:12px;display:block}.art-name{font-size:16px;margin-top:5px}.art-price{display:block;padding-top:8px;font-size:15px}.art-open{font-size:11px;margin-top:10px}
  .gesture-note{margin-top:32px;font-size:11px}
@@ -206,14 +205,13 @@ a{color:inherit}button{font:inherit}
   <h1 id="hero-title">Ta3liii9a<span>Art, framed.</span></h1>
   <p class="hero-intro">ليست مجرد صورة على الحائط. إنها قطعة من عالم تحبه، اختيرت لتصبح جزءاً من مساحتك.</p>
   <div class="hero-actions"><a class="primary-link" href="#gallery">ادخل المعرض <span aria-hidden="true">↙</span></a><a class="text-link" href="#story">اكتشف الفكرة</a></div>
-  <div class="hero-note"><b>01 / 04</b> CURATED ARTWORKS <span>·</span> 70 DH</div>
+  <div class="hero-note"><b dir="ltr">01 / 04</b> CURATED ARTWORKS <span>·</span> 70 DH</div>
  </div>
  <div class="hero-stage" id="heroStage" aria-label="عرض فني ثلاثي الأبعاد">
   <div class="stage-halo"></div><div class="gallery-wall"></div><div class="spotlight"></div>
   <div class="side-frame" data-tilt aria-hidden="true"><div class="frame-shell"><div class="frame-mat"><picture><source type="image/webp" srcset="/anime_toji.webp"><img src="/anime_toji.png" alt="" loading="eager" decoding="async"></picture></div><div class="frame-glass"></div></div></div>
   <div class="hero-frame" data-tilt data-featured="true" role="img" aria-label="بوستر Alice in Borderland داخل إطار ذهبي"><div class="frame-shadow"></div><div class="frame-side"></div><div class="frame-shell"><div class="frame-mat"><picture><source type="image/webp" srcset="/alice_in_borderland.webp"><img src="/alice_in_borderland.png" alt="بوستر Alice in Borderland" fetchpriority="high" decoding="async"></picture></div><div class="frame-glass"></div></div><div class="frame-caption"><strong>ALICE IN BORDERLAND</strong><span>ARTWORK 03</span></div></div>
   <div class="side-frame right" data-tilt aria-hidden="true"><div class="frame-shell"><div class="frame-mat"><picture><source type="image/webp" srcset="/maldini.webp"><img src="/maldini.png" alt="" loading="eager" decoding="async"></picture></div><div class="frame-glass"></div></div></div>
-  <div class="frame-plaque">TA3LII9A · DIGITAL EXHIBITION</div>
   <div class="hero-index">SCROLL TO EXPLORE <span>↓</span></div>
  </div>
  <div class="scroll-cue"><i></i> SCROLL TO DISCOVER <i></i></div>
@@ -292,7 +290,8 @@ a{color:inherit}button{font:inherit}
    if(stage&&motionOK&&window.innerWidth>720){
     var r=stage.getBoundingClientRect();
     var p=Math.max(-1,Math.min(1,(r.top+r.height*.5-window.innerHeight*.5)/window.innerHeight));
-    stage.style.setProperty("--scroll-depth",(p*14)+"px");
+    var depth=window.innerWidth>720?14:5;
+    stage.style.setProperty("--scroll-depth",(p*depth)+"px");
    }
    ticking=false;
   });ticking=true;}
