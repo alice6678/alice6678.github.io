@@ -1,0 +1,42 @@
+name: Optimize Ta3liii9a artwork
+on:
+  push:
+    branches:
+      - audit/ta3liii9a-professional-refresh
+    paths:
+      - 'anime_toji.png'
+      - 'maldini.png'
+      - 'alice_in_borderland.png'
+      - 'mpsy.png'
+      - 'scripts/optimize-artwork.mjs'
+      - '.github/workflows/optimize-artwork.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the development branch
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install image optimizer
+        run: npm install --no-save sharp
+      - name: Create responsive WebP artwork
+        run: node scripts/optimize-artwork.mjs
+      - name: Commit optimized artwork to this development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add anime_toji.webp maldini.webp alice_in_borderland.webp mpsy.webp
+          if git diff --cached --quiet; then
+            echo "Artwork variants are already current."
+          else
+            git commit -m "Optimize gallery artwork as WebP"
+            git push origin "HEAD:\${{ github.ref_name }}"
+          fi
