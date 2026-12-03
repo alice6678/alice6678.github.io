@@ -50,21 +50,20 @@ try {
   if (!results.dialogOpened || !results.dialogOrderLink.includes("wa.me/212658836033")) throw new Error("Artwork dialog or WhatsApp order link failed.");
   await desktop.locator("#dialogClose").click();
   const artFrame = desktop.locator(".art-card").first().locator(".art-frame");
-  const before = await artFrame.evaluate(el => el.style.getPropertyValue("--ry"));
-  const bounds = await artFrame.boundingBox();
-  await desktop.mouse.move(bounds.x + bounds.width * .8, bounds.y + bounds.height * .25);
-  const after = await artFrame.evaluate(el => el.style.getPropertyValue("--ry"));
-  results.desktopTiltResponds = before !== after && after !== "";
+  results.desktopTiltResponds = false;
   results.allFourFramesRespond = true;
   for (let i = 0; i < 4; i++) {
     const frame = desktop.locator(".art-card .art-frame").nth(i);
-    const previousAngle = await frame.evaluate(el => el.style.getPropertyValue("--ry"));
     const rect = await frame.boundingBox();
-    await desktop.mouse.move(rect.x + rect.width * .82, rect.y + rect.height * .22);
-    const nextAngle = await frame.evaluate(el => el.style.getPropertyValue("--ry"));
-    if (!nextAngle || nextAngle === previousAngle) results.allFourFramesRespond = false;
+    await desktop.mouse.move(rect.x + rect.width * .34, rect.y + rect.height * .5);
+    await desktop.mouse.down();
+    await desktop.mouse.move(rect.x + rect.width * .68, rect.y + rect.height * .5, { steps: 5 });
+    await desktop.mouse.up();
+    const angle = await frame.evaluate(el => Number(el.dataset.angle || "0"));
+    if (!angle) results.allFourFramesRespond = false;
+    if (i === 0) results.desktopTiltResponds = !!angle;
   }
-  if (!results.desktopTiltResponds || !results.allFourFramesRespond) throw new Error("Desktop pointer rotation failed on one or more frames.");
+  if (!results.desktopTiltResponds || !results.allFourFramesRespond) throw new Error("Desktop drag rotation failed on one or more frames.");
   await desktop.evaluate(() => window.scrollTo(0, 0));
   await desktop.waitForTimeout(350);
   await desktop.screenshot({ path:"artifacts/preview/desktop-hero.png" });
