@@ -87,7 +87,7 @@ try {
     el.dispatchEvent(new PointerEvent("pointerup",{...base,clientX:r.left+r.width*.58,clientY:r.top+r.height*.46,buttons:0}));
     return Math.abs(parseFloat(el.dataset.angle||"0")) > 0;
   });
-  if (results.mobileProducts !== 4 || results.mobileOverflow || results.mobileTouchAction.indexOf("pan-y") < 0 || !results.mobileTouchRotation) throw new Error("Mobile product count, scroll, overflow or touch-rotation check failed.");
+  if (results.mobileProducts !== 4 || results.mobileOverflow || results.mobileTouchAction.indexOf("pan-y") < 0 || !results.mobileTouchRotation) throw new Error("Mobile QA failed: " + JSON.stringify({products:results.mobileProducts,overflow:results.mobileOverflow,touchAction:results.mobileTouchAction,rotation:results.mobileTouchRotation}));
   await mobile.evaluate(() => window.scrollTo(0,0));
   await mobile.waitForTimeout(300);
   await mobile.screenshot({ path:"artifacts/preview/mobile-hero.png" });
