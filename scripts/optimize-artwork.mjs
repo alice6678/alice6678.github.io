@@ -2,6 +2,8 @@ import sharp from "sharp";
 import { stat } from "node:fs/promises";
 import { basename } from "node:path";
 
+console.log("Preparing responsive WebP artwork variants.");
+
 const files = [
   "anime_toji.png",
   "maldini.png",
