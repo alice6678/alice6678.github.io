@@ -116,9 +116,9 @@ a{color:inherit}button{font:inherit}
 .art-mat{height:100%;padding:clamp(7px,1vw,13px);background:linear-gradient(145deg,#15130e,#302719 50%,#0d0c09);box-shadow:inset 0 0 0 1px rgba(255,239,205,.14)}
 .art-mat img{width:100%;height:100%;display:block;object-fit:cover;background:#1a1915;box-shadow:0 2px 8px rgba(0,0,0,.55)}
 .art-glare{position:absolute;inset:7px;background:linear-gradient(125deg,rgba(255,255,255,.17),transparent 28%,transparent 70%,rgba(255,255,255,.035));pointer-events:none;mix-blend-mode:screen;opacity:.75}
-.art-card:nth-child(2) .art-frame{transform:rotate(-1deg)}
-.art-card:nth-child(3) .art-frame{transform:rotate(.8deg)}
-.art-card:nth-child(4) .art-frame{transform:rotate(-.6deg)}
+.art-card:nth-child(2) .art-frame{transform:rotateZ(-1deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.art-card:nth-child(3) .art-frame{transform:rotateZ(.8deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.art-card:nth-child(4) .art-frame{transform:rotateZ(-.6deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .art-card:hover .art-frame{box-shadow:inset 0 0 0 1px rgba(255,243,215,.85),inset 0 0 0 4px rgba(57,40,18,.85),0 30px 48px rgba(0,0,0,.58),0 0 32px rgba(199,163,100,.1)}
 .art-meta{display:flex;justify-content:space-between;align-items:start;gap:10px;padding:19px 2px 0}
 .art-number{color:#756d60;font:10px "DM Sans",sans-serif;letter-spacing:.16em;direction:ltr}
