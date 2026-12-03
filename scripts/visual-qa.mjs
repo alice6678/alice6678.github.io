@@ -55,6 +55,13 @@ try {
   await desktop.mouse.move(bounds.x + bounds.width * .8, bounds.y + bounds.height * .25);
   const after = await artFrame.evaluate(el => getComputedStyle(el).transform);
   results.desktopTiltResponds = before !== after;
+  results.allFourFramesRespond = await desktop.locator(".art-card .art-frame").evaluateAll(frames => frames.every(frame => {
+    const beforeTransform = getComputedStyle(frame).transform;
+    const r = frame.getBoundingClientRect();
+    frame.dispatchEvent(new PointerEvent("pointermove",{bubbles:true,pointerId:4,pointerType:"mouse",clientX:r.left+r.width*.82,clientY:r.top+r.height*.22}));
+    return getComputedStyle(frame).transform !== beforeTransform;
+  }));
+  if (!results.allFourFramesRespond) throw new Error("Not all four framed artworks respond to desktop pointer movement.");
   await desktop.evaluate(() => window.scrollTo(0, 0));
   await desktop.waitForTimeout(350);
   await desktop.screenshot({ path:"artifacts/preview/desktop-hero.png" });
