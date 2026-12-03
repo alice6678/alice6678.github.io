@@ -36,7 +36,9 @@ try {
   await desktop.evaluate(() => window.scrollTo(0, 0));
   await desktop.waitForTimeout(350);
   results.desktopProducts = await desktop.locator(".art-card").count();
-  results.desktopImages = await desktop.locator("img").evaluateAll(imgs => imgs.map(img => ({src:img.getAttribute("src"),loaded:img.complete && img.naturalWidth > 0})));
+  results.desktopImages = await desktop.locator("img").evaluateAll(imgs => imgs.map(img => ({src:img.currentSrc,loaded:img.complete && img.naturalWidth > 0})));
+  results.desktopWebpLoaded = await desktop.locator("#gallery picture img").evaluateAll(imgs => imgs.every(img => img.currentSrc.endsWith(".webp") && img.complete && img.naturalWidth > 0));
+  if (!results.desktopWebpLoaded) throw new Error("One or more gallery WebP assets did not load.");
   if (results.desktopProducts !== 4) throw new Error("Desktop product count is not four.");
   await desktop.locator('[data-filter="sport"]').click();
   results.sportFilterCount = await desktop.locator(".art-card:visible").count();
@@ -70,7 +72,15 @@ try {
   results.mobileProducts = await mobile.locator(".art-card").count();
   results.mobileOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   results.mobileTouchAction = await mobile.locator(".art-hit").first().evaluate(el => getComputedStyle(el).touchAction);
-  if (results.mobileProducts !== 4 || results.mobileOverflow) throw new Error("Mobile product count or horizontal overflow check failed.");
+  results.mobileTouchRotation = await mobile.locator(".art-card").first().locator(".art-frame").evaluate(el => {
+    const r = el.getBoundingClientRect();
+    const base = {bubbles:true,pointerId:77,pointerType:"touch",isPrimary:true,button:0,buttons:1};
+    el.dispatchEvent(new PointerEvent("pointerdown",{...base,clientX:r.left+r.width*.35,clientY:r.top+r.height*.45}));
+    el.dispatchEvent(new PointerEvent("pointermove",{...base,clientX:r.left+r.width*.58,clientY:r.top+r.height*.46}));
+    el.dispatchEvent(new PointerEvent("pointerup",{...base,clientX:r.left+r.width*.58,clientY:r.top+r.height*.46,buttons:0}));
+    return Math.abs(parseFloat(el.dataset.angle||"0")) > 0;
+  });
+  if (results.mobileProducts !== 4 || results.mobileOverflow || results.mobileTouchAction.indexOf("pan-y") < 0 || !results.mobileTouchRotation) throw new Error("Mobile product count, scroll, overflow or touch-rotation check failed.");
   await mobile.evaluate(() => window.scrollTo(0,0));
   await mobile.waitForTimeout(300);
   await mobile.screenshot({ path:"artifacts/preview/mobile-hero.png" });
