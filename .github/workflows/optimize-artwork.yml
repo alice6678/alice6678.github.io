@@ -20,7 +20,7 @@ jobs:
       - name: Check out the development branch
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -38,5 +38,5 @@ jobs:
             echo "Artwork variants are already current."
           else
             git commit -m "Optimize gallery artwork as WebP"
-            git push origin "HEAD:\${{ github.ref_name }}"
+            git push origin "HEAD:${{ github.ref_name }}"
           fi
