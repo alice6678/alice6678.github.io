@@ -67,23 +67,23 @@ a{color:inherit}button{font:inherit}
 .text-link{color:#d4c9b6;text-decoration:none;font-size:14px;border-bottom:1px solid var(--line);padding:10px 0}
 .hero-note{display:flex;align-items:center;gap:14px;margin-top:54px;color:#827b6e;font:10px "DM Sans",sans-serif;letter-spacing:.2em}
 .hero-note b{color:var(--gold);font-weight:500}
-.hero-stage{position:relative;height:min(660px,69vw);min-height:480px;perspective:1400px;transform-style:preserve-3d;isolation:isolate}
+.hero-stage{position:relative;height:min(660px,69vw);min-height:480px;perspective:1400px;transform-style:preserve-3d;isolation:isolate;transform:translateY(var(--scroll-depth,0px))}
 .stage-halo{position:absolute;width:75%;height:72%;left:13%;top:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(214,175,105,.19),rgba(164,119,58,.06) 42%,transparent 70%);filter:blur(22px);pointer-events:none}
 .gallery-wall{position:absolute;inset:5% 1% 0;background:linear-gradient(90deg,transparent,rgba(220,191,135,.035) 50%,transparent),linear-gradient(180deg,rgba(255,255,255,.025),transparent 32%);border-inline:1px solid rgba(217,190,140,.06);transform:rotateY(-7deg) rotateX(2deg);transform-style:preserve-3d}
 .gallery-wall::before,.gallery-wall::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(207,176,121,.16),transparent)}
 .gallery-wall::before{left:15%}.gallery-wall::after{right:15%}
-.spotlight{position:absolute;top:-2%;left:50%;width:44%;height:48%;transform:translateX(-50%);background:radial-gradient(ellipse at top,rgba(255,226,174,.24),rgba(255,211,142,.08) 34%,transparent 72%);filter:blur(13px);pointer-events:none}
-.hero-frame{position:absolute;z-index:3;width:clamp(230px,27vw,370px);height:clamp(330px,42vw,510px);left:50%;top:48%;transform:translate(-50%,-50%) rotateY(-8deg) rotateX(2deg) rotateZ(-1.5deg);transform-style:preserve-3d;--tilt-x:0deg;--tilt-y:0deg;transition:transform .55s var(--ease);filter:drop-shadow(26px 36px 28px rgba(0,0,0,.72));will-change:transform}
+.spotlight{position:absolute;top:-2%;left:50%;width:54%;height:58%;transform:translateX(-50%);background:radial-gradient(ellipse at var(--light-x,50%) var(--light-y,0%),rgba(255,226,174,.24),rgba(255,211,142,.08) 34%,transparent 72%);filter:blur(13px);pointer-events:none}
+.hero-frame{position:absolute;z-index:3;width:clamp(230px,27vw,370px);height:clamp(330px,42vw,510px);left:50%;top:48%;transform:translate(-50%,-50%) rotateY(calc(-8deg + var(--ry,0deg))) rotateX(calc(2deg + var(--rx,0deg))) rotateZ(-1.5deg);transform-style:preserve-3d;--tilt-x:0deg;--tilt-y:0deg;transition:transform .55s var(--ease);filter:drop-shadow(26px 36px 28px rgba(0,0,0,.72));will-change:transform}
 .frame-shell{position:absolute;inset:0;padding:clamp(8px,1vw,13px);background:linear-gradient(135deg,#f0dfb5 0%,#8c6b39 12%,#d8bd85 25%,#594326 45%,#d5b77a 66%,#7b5b30 83%,#e6d1a4 100%);box-shadow:inset 0 0 0 1px rgba(255,244,213,.8),inset 0 0 0 4px rgba(63,43,17,.85),0 0 0 1px #6d522c;transform:translateZ(14px)}
 .frame-mat{height:100%;width:100%;padding:clamp(8px,1vw,13px);background:linear-gradient(145deg,#16140f,#292216 50%,#0e0d0a);box-shadow:inset 0 0 0 1px rgba(255,239,205,.15),0 0 0 1px rgba(0,0,0,.8)}
-.frame-mat img{width:100%;height:100%;display:block;object-fit:cover;background:#171613;box-shadow:0 0 0 1px rgba(0,0,0,.8)}
+.frame-mat picture,.art-mat picture{display:block;width:100%;height:100%}.frame-mat img,.art-mat img{width:100%;height:100%;display:block;object-fit:cover;background:#171613;box-shadow:0 0 0 1px rgba(0,0,0,.8)}
 .frame-glass{position:absolute;inset:14px;background:linear-gradient(125deg,rgba(255,255,255,.19),transparent 25%,transparent 72%,rgba(255,255,255,.04));pointer-events:none;mix-blend-mode:screen}
 .frame-side{position:absolute;inset:0;background:linear-gradient(90deg,#3b2c18,#c8a66a 5%,#6d5129 9%,#15120d 14%);transform:translateZ(-15px) rotateY(90deg);transform-origin:left; width:30px}
 .frame-shadow{position:absolute;inset:7% -8% -8% 8%;background:rgba(0,0,0,.55);filter:blur(23px);transform:translateZ(-30px)}
 .hero-frame .frame-caption{position:absolute;bottom:-54px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;color:#a69b87;font:10px "DM Sans",sans-serif;letter-spacing:.15em;direction:ltr}
 .hero-frame .frame-caption strong{color:var(--gold-hi);font-weight:500}
-.side-frame{position:absolute;z-index:2;width:clamp(130px,15vw,205px);height:clamp(190px,23vw,285px);top:50%;left:11%;transform:translateY(-53%) rotateY(18deg) rotateZ(-8deg) scale(.94);filter:drop-shadow(14px 22px 18px rgba(0,0,0,.65));opacity:.86}
-.side-frame.right{left:auto;right:6%;width:clamp(115px,13vw,175px);height:clamp(165px,20vw,245px);transform:translateY(-47%) rotateY(-22deg) rotateZ(7deg) scale(.9);opacity:.72}
+.side-frame{position:absolute;z-index:2;width:clamp(130px,15vw,205px);height:clamp(190px,23vw,285px);top:50%;left:11%;transform:translateY(-53%) rotateY(calc(18deg + var(--ry,0deg))) rotateX(var(--rx,0deg)) rotateZ(-8deg) scale(.94);filter:drop-shadow(14px 22px 18px rgba(0,0,0,.65));opacity:.86}
+.side-frame.right{left:auto;right:6%;width:clamp(115px,13vw,175px);height:clamp(165px,20vw,245px);transform:translateY(-47%) rotateY(calc(-22deg + var(--ry,0deg))) rotateX(var(--rx,0deg)) rotateZ(7deg) scale(.9);opacity:.72}
 .side-frame .frame-shell{padding:8px}.side-frame .frame-mat{padding:7px}.side-frame .frame-glass{inset:8px}
 .frame-plaque{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);padding:10px 17px;border:1px solid rgba(210,179,123,.25);background:rgba(9,9,8,.72);color:#c6b89d;font:9px "DM Sans",sans-serif;letter-spacing:.2em;white-space:nowrap;direction:ltr}
 .hero-index{position:absolute;right:0;bottom:2%;color:#746b5d;font:10px "DM Sans",sans-serif;letter-spacing:.2em;writing-mode:vertical-rl}
@@ -133,8 +133,8 @@ a{color:inherit}button{font:inherit}
 .interlude{min-height:520px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding-top:110px;padding-bottom:110px;background:radial-gradient(ellipse at 22% 50%,rgba(184,146,83,.09),transparent 50%),#0b0b09;overflow:hidden}
 .interlude-art{position:relative;height:360px;perspective:1100px}
 .interlude-art::before{content:"";position:absolute;inset:8% 13%;background:radial-gradient(ellipse,rgba(207,171,108,.16),transparent 70%);filter:blur(18px)}
-.mini-frame{position:absolute;left:50%;top:50%;width:220px;height:300px;transform:translate(-50%,-50%) rotateY(-18deg) rotateZ(4deg);padding:10px;background:linear-gradient(135deg,#ebd7a7,#6c4f28,#d4b77e,#75552b);box-shadow:22px 32px 45px rgba(0,0,0,.65)}
-.mini-frame img{width:100%;height:100%;object-fit:cover;display:block;border:8px solid #17140e}
+.mini-frame{position:absolute;left:50%;top:50%;width:220px;height:300px;transform:translate(-50%,-50%) rotateY(calc(-18deg + var(--ry,0deg))) rotateX(var(--rx,0deg)) rotateZ(4deg);padding:10px;background:linear-gradient(135deg,#ebd7a7,#6c4f28,#d4b77e,#75552b);box-shadow:22px 32px 45px rgba(0,0,0,.65)}
+.mini-frame picture,.mini-frame img{width:100%;height:100%;display:block}.mini-frame img{object-fit:cover;border:8px solid #17140e}
 .interlude-copy{max-width:510px}
 .interlude-copy blockquote{margin:25px 0;color:#e7dfd0;font:italic 500 clamp(27px,3.4vw,45px)/1.4 var(--serif)}
 .interlude-copy p{color:#a69e8f;line-height:2;max-width:430px;font-size:15px}
@@ -209,9 +209,9 @@ a{color:inherit}button{font:inherit}
  </div>
  <div class="hero-stage" id="heroStage" aria-label="عرض فني ثلاثي الأبعاد">
   <div class="stage-halo"></div><div class="gallery-wall"></div><div class="spotlight"></div>
-  <div class="side-frame" data-tilt aria-hidden="true"><div class="frame-shell"><div class="frame-mat"><img src="/anime_toji.png" alt="" loading="eager" decoding="async"></div><div class="frame-glass"></div></div></div>
-  <div class="hero-frame" data-tilt data-featured="true" role="img" aria-label="بوستر Alice in Borderland داخل إطار ذهبي"><div class="frame-shadow"></div><div class="frame-side"></div><div class="frame-shell"><div class="frame-mat"><img src="/alice_in_borderland.png" alt="بوستر Alice in Borderland" fetchpriority="high" decoding="async"></div><div class="frame-glass"></div></div><div class="frame-caption"><strong>ALICE IN BORDERLAND</strong><span>ARTWORK 03</span></div></div>
-  <div class="side-frame right" data-tilt aria-hidden="true"><div class="frame-shell"><div class="frame-mat"><img src="/maldini.png" alt="" loading="eager" decoding="async"></div><div class="frame-glass"></div></div></div>
+  <div class="side-frame" data-tilt aria-hidden="true"><div class="frame-shell"><div class="frame-mat"><picture><source type="image/webp" srcset="/anime_toji.webp"><img src="/anime_toji.png" alt="" loading="eager" decoding="async"></picture></div><div class="frame-glass"></div></div></div>
+  <div class="hero-frame" data-tilt data-featured="true" role="img" aria-label="بوستر Alice in Borderland داخل إطار ذهبي"><div class="frame-shadow"></div><div class="frame-side"></div><div class="frame-shell"><div class="frame-mat"><picture><source type="image/webp" srcset="/alice_in_borderland.webp"><img src="/alice_in_borderland.png" alt="بوستر Alice in Borderland" fetchpriority="high" decoding="async"></picture></div><div class="frame-glass"></div></div><div class="frame-caption"><strong>ALICE IN BORDERLAND</strong><span>ARTWORK 03</span></div></div>
+  <div class="side-frame right" data-tilt aria-hidden="true"><div class="frame-shell"><div class="frame-mat"><picture><source type="image/webp" srcset="/maldini.webp"><img src="/maldini.png" alt="" loading="eager" decoding="async"></picture></div><div class="frame-glass"></div></div></div>
   <div class="frame-plaque">TA3LII9A · DIGITAL EXHIBITION</div>
   <div class="hero-index">SCROLL TO EXPLORE <span>↓</span></div>
  </div>
@@ -232,26 +232,26 @@ a{color:inherit}button{font:inherit}
  </div>
  <div class="art-grid" id="artGrid" aria-live="polite">
   <article class="art-card" data-category="anime" data-id="2">
-   <button class="art-hit" type="button" aria-label="استكشف Anime Fighter"><div class="art-frame" data-tilt><div class="art-mat"><img src="/anime_toji.png" alt="بوستر Anime Fighter" loading="lazy" decoding="async"></div><div class="art-glare"></div></div></button>
+   <button class="art-hit" type="button" aria-label="استكشف Anime Fighter"><div class="art-frame" data-tilt><div class="art-mat"><picture><source type="image/webp" srcset="/anime_toji.webp"><img src="/anime_toji.png" alt="بوستر Anime Fighter" loading="lazy" decoding="async"></picture></div><div class="art-glare"></div></div></button>
    <div class="art-meta"><div><div class="art-number">NO. 01 / ANIME</div><h3 class="art-name">Anime Fighter</h3><div class="art-category">Anime · Art print</div><button class="art-open" type="button">اكتشف العمل <span>↗</span></button></div><div class="art-price">70 DH</div></div>
   </article>
   <article class="art-card" data-category="sport" data-id="3">
-   <button class="art-hit" type="button" aria-label="استكشف Maldini — AC Milan"><div class="art-frame" data-tilt><div class="art-mat"><img src="/maldini.png" alt="بوستر Maldini — AC Milan" loading="lazy" decoding="async"></div><div class="art-glare"></div></div></button>
+   <button class="art-hit" type="button" aria-label="استكشف Maldini — AC Milan"><div class="art-frame" data-tilt><div class="art-mat"><picture><source type="image/webp" srcset="/maldini.webp"><img src="/maldini.png" alt="بوستر Maldini — AC Milan" loading="lazy" decoding="async"></picture></div><div class="art-glare"></div></div></button>
    <div class="art-meta"><div><div class="art-number">NO. 02 / SPORT</div><h3 class="art-name">Maldini — AC Milan</h3><div class="art-category">Football · Legend</div><button class="art-open" type="button">اكتشف العمل <span>↗</span></button></div><div class="art-price">70 DH</div></div>
   </article>
   <article class="art-card" data-category="series" data-id="4">
-   <button class="art-hit" type="button" aria-label="استكشف Alice in Borderland"><div class="art-frame" data-tilt><div class="art-mat"><img src="/alice_in_borderland.png" alt="بوستر Alice in Borderland" loading="lazy" decoding="async"></div><div class="art-glare"></div></div></button>
+   <button class="art-hit" type="button" aria-label="استكشف Alice in Borderland"><div class="art-frame" data-tilt><div class="art-mat"><picture><source type="image/webp" srcset="/alice_in_borderland.webp"><img src="/alice_in_borderland.png" alt="بوستر Alice in Borderland" loading="lazy" decoding="async"></picture></div><div class="art-glare"></div></div></button>
    <div class="art-meta"><div><div class="art-number">NO. 03 / SERIES</div><h3 class="art-name">Alice in Borderland</h3><div class="art-category">Series · Art print</div><button class="art-open" type="button">اكتشف العمل <span>↗</span></button></div><div class="art-price">70 DH</div></div>
   </article>
   <article class="art-card" data-category="music" data-id="5">
-   <button class="art-hit" type="button" aria-label="استكشف The Morphine Show"><div class="art-frame" data-tilt><div class="art-mat"><img src="/mpsy.png" alt="بوستر The Morphine Show" loading="lazy" decoding="async"></div><div class="art-glare"></div></div></button>
+   <button class="art-hit" type="button" aria-label="استكشف The Morphine Show"><div class="art-frame" data-tilt><div class="art-mat"><picture><source type="image/webp" srcset="/mpsy.webp"><img src="/mpsy.png" alt="بوستر The Morphine Show" loading="lazy" decoding="async"></picture></div><div class="art-glare"></div></div></button>
    <div class="art-meta"><div><div class="art-number">NO. 04 / MUSIC</div><h3 class="art-name">The Morphine Show</h3><div class="art-category">Music · Art print</div><button class="art-open" type="button">اكتشف العمل <span>↗</span></button></div><div class="art-price">70 DH</div></div>
   </article>
  </div>
  <div class="gesture-note reveal"><span>↔</span> حرّك الإطار أفقياً لاستكشاف زاويته · اسحب عمودياً لمواصلة التصفح</div>
 </section>
 <section class="section interlude" id="story">
- <div class="interlude-art reveal"><div class="mini-frame" data-tilt><img src="/mpsy.png" alt="The Morphine Show artwork detail" loading="lazy" decoding="async"></div></div>
+ <div class="interlude-art reveal"><div class="mini-frame" data-tilt><picture><source type="image/webp" srcset="/mpsy.webp"><img src="/mpsy.png" alt="The Morphine Show artwork detail" loading="lazy" decoding="async"></picture></div></div>
  <div class="interlude-copy reveal"><span class="kicker">A SMALL GALLERY, A PERSONAL STATEMENT</span><blockquote>«الفن الذي تختاره لمساحتك، يقول شيئاً عنك.»</blockquote><p>صُمّم هذا المعرض ليمنح كل عمل لحظته الخاصة. تصفّح بهدوء، اقترب من التفاصيل، واختر العمل الذي ينسجم مع عالمك.</p><div class="price-line"><b>70</b> DH <span>·</span> لكل بوستر في المجموعة</div></div>
 </section>
 <section class="section contact" id="contact">
@@ -321,7 +321,7 @@ a{color:inherit}button{font:inherit}
  var dialogImage=document.getElementById("dialogImage");
  function openProduct(id){
   var p=products.find(function(item){return item.id===Number(id);});if(!p)return;
-  dialogImage.src="/"+p.image;dialogImage.alt="بوستر "+p.name;
+  dialogImage.onerror=function(){dialogImage.onerror=null;dialogImage.src="/"+p.image;};dialogImage.src="/"+p.image.replace(".png",".webp");dialogImage.alt="بوستر "+p.name;
   document.getElementById("dialogTitle").textContent=p.name;
   document.getElementById("dialogDescription").textContent=p.desc;
   document.getElementById("dialogKicker").textContent="ARTWORK "+p.no+" / "+p.label.toUpperCase();
@@ -330,7 +330,7 @@ a{color:inherit}button{font:inherit}
  }
  document.querySelectorAll(".art-card").forEach(function(card){
   var id=card.getAttribute("data-id");
-  card.querySelector(".art-hit").addEventListener("click",function(){openProduct(id);});
+  var hit=card.querySelector(".art-hit");var artFrame=card.querySelector(".art-frame");hit.addEventListener("click",function(){if(hit.dataset.dragged==="true"){hit.dataset.dragged="false";return;}openProduct(id);});hit.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();var angle=parseFloat(artFrame.dataset.angle||"0")+(e.key==="ArrowLeft"?-3:3);angle=Math.max(-12,Math.min(12,angle));artFrame.dataset.angle=String(angle);artFrame.style.setProperty("--ry",angle+"deg");}if(e.key==="Home"){artFrame.dataset.angle="0";artFrame.style.setProperty("--ry","0deg");}});
   card.querySelector(".art-open").addEventListener("click",function(){openProduct(id);});
  });
  document.getElementById("dialogClose").addEventListener("click",function(){dialog.close();});
@@ -352,7 +352,7 @@ a{color:inherit}button{font:inherit}
    });
    function finish(e){
     if(pointerId!==e.pointerId)return;
-    if(dragging){var angle=Math.max(-12,Math.min(12,base+(lastX-startX)*.075));frame.dataset.angle=String(angle);setAngle(angle);}
+    if(dragging){var angle=Math.max(-12,Math.min(12,base+(lastX-startX)*.075));frame.dataset.angle=String(angle);setAngle(angle);var hit=frame.closest(".art-hit");if(hit){hit.dataset.dragged="true";window.setTimeout(function(){hit.dataset.dragged="false";},350);}}
     pointerId=null;dragging=false;
    }
    frame.addEventListener("pointerup",finish);frame.addEventListener("pointercancel",finish);
