@@ -50,18 +50,17 @@ try {
   if (!results.dialogOpened || !results.dialogOrderLink.includes("wa.me/212658836033")) throw new Error("Artwork dialog or WhatsApp order link failed.");
   await desktop.locator("#dialogClose").click();
   const artFrame = desktop.locator(".art-card").first().locator(".art-frame");
-  const before = await artFrame.evaluate(el => getComputedStyle(el).transform);
+  const before = await artFrame.evaluate(el => el.style.getPropertyValue("--ry"));
   const bounds = await artFrame.boundingBox();
   await desktop.mouse.move(bounds.x + bounds.width * .8, bounds.y + bounds.height * .25);
-  const after = await artFrame.evaluate(el => getComputedStyle(el).transform);
-  results.desktopTiltResponds = before !== after;
+  const after = await artFrame.evaluate(el => el.style.getPropertyValue("--ry"));
+  results.desktopTiltResponds = before !== after && after !== "";
   results.allFourFramesRespond = await desktop.locator(".art-card .art-frame").evaluateAll(frames => frames.every(frame => {
-    const beforeTransform = getComputedStyle(frame).transform;
     const r = frame.getBoundingClientRect();
     frame.dispatchEvent(new PointerEvent("pointermove",{bubbles:true,pointerId:4,pointerType:"mouse",clientX:r.left+r.width*.82,clientY:r.top+r.height*.22}));
-    return getComputedStyle(frame).transform !== beforeTransform;
+    return frame.style.getPropertyValue("--ry") !== "" && getComputedStyle(frame).transform !== "none";
   }));
-  if (!results.allFourFramesRespond) throw new Error("Not all four framed artworks respond to desktop pointer movement.");
+  if (!results.desktopTiltResponds || !results.allFourFramesRespond) throw new Error("Desktop pointer rotation failed on one or more frames.");
   await desktop.evaluate(() => window.scrollTo(0, 0));
   await desktop.waitForTimeout(350);
   await desktop.screenshot({ path:"artifacts/preview/desktop-hero.png" });
