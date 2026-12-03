@@ -25,7 +25,7 @@ jobs:
       - name: Check out source branch
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.event.pull_request.head.ref || github.ref_name }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -46,5 +46,5 @@ jobs:
             echo "Preview screenshots unchanged."
           else
             git commit -m "Add desktop and mobile gallery preview screenshots"
-            git push origin "HEAD:\${{ github.ref_name }}"
+            git push origin "HEAD:${{ github.ref_name }}"
           fi
