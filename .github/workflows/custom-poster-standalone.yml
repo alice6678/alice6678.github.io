@@ -1,0 +1,31 @@
+name: Standalone Custom Poster QA
+
+on:
+  push:
+    branches:
+      - qa/custom-poster-standalone
+    paths:
+      - 'index.html'
+      - 'scripts/custom-poster-standalone.mjs'
+      - '.github/workflows/custom-poster-standalone.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  custom-poster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out isolated QA branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test custom poster form against real Cloudinary
+        run: node scripts/custom-poster-standalone.mjs
