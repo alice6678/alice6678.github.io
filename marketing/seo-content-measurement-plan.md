@@ -71,6 +71,8 @@ The phrase “de haute qualité” is not used as a product claim because print 
 - `whatsapp_click`: click to WhatsApp; a contact intent, not a sale.
 - `custom_form_start`: first focus inside the Custom Studio form.
 - `custom_form_submit_attempt`: form submission attempt; not proof of successful upload or order.
+- `custom_upload_success`: Cloudinary returned a validated secure image URL.
+- `whatsapp_handoff`: the custom upload flow is handing the prepared request to WhatsApp; still not a confirmed sale.
 - `social_profile_click`: Instagram profile outbound click.
 
 Events are pushed to `window.dataLayer` and dispatched as `ta3liii9a:analytics` custom events. This is an integration layer, not an analytics account: no GA4 Measurement ID or GTM container was supplied, so events are not yet sent to an external reporting property.
