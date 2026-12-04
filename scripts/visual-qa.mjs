@@ -27,12 +27,6 @@ try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   desktop.on("pageerror", error => errors.push("desktop pageerror: " + error.message));
   desktop.on("console", message => { if (message.type() === "error") errors.push("desktop console: " + message.text()); });
-  await desktop.addInitScript(() => { window.TA3LII9A_CLOUDINARY = { cloudName:"qa-cloud", uploadPreset:"qa-preset" }; });
-  await desktop.route("https://api.cloudinary.com/v1_1/qa-cloud/image/upload", async route => {
-    const body = route.request().postData() || "";
-    results.mockCloudinaryRequest = body.includes("qa-preset") && body.includes("custom-art.png");
-    await route.fulfill({ status:200, contentType:"application/json", body:JSON.stringify({ secure_url:"https://res.cloudinary.com/qa-cloud/image/upload/v1/custom-poster.png" }) });
-  });
   await desktop.route("https://wa.me/**", async route => {
     const url = new URL(route.request().url());
     results.customWhatsAppMessage = url.searchParams.get("text") || "";
@@ -107,7 +101,7 @@ try {
   results.customSectionHeading = await desktop.locator("#custom-order-title").innerText();
   results.customPosterSizeOptions = await desktop.locator("#customSize option").count();
   if (!results.customSectionHeading.includes("MAKE IT") || results.customPosterSizeOptions !== 7) throw new Error("Custom poster section heading or size options are missing.");
-  await desktop.locator("#customImage").setInputFiles({ name:"custom-art.png", mimeType:"image/png", buffer:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p5sAAAAASUVORK5CYII=","base64") });
+  await desktop.locator("#customImage").setInputFiles("Ta3liii9a_Posters/01_Crimson_Porsche_911_Studio.jpg");
   results.customImagePreviewVisible = await desktop.locator("#customPreview").isVisible();
   if (!results.customImagePreviewVisible) throw new Error("Custom image preview did not appear after selecting a file.");
   await desktop.locator("#customName").fill("QA Customer");
@@ -115,17 +109,21 @@ try {
   await desktop.locator("#customPhone").fill("+212 600 123 456");
   await desktop.locator("#customSize").selectOption({ label:"A3 — 29.7 × 42 cm" });
   await desktop.locator("#customNotes").fill("Matte finish please");
+  const cloudinaryResponsePromise = desktop.waitForResponse(response => response.url().includes("api.cloudinary.com/v1_1/lnp5bkml/image/upload"), { timeout:65000 });
   await desktop.locator("#customSubmit").click();
+  const cloudinaryResponse = await cloudinaryResponsePromise;
+  const cloudinaryResult = await cloudinaryResponse.json();
+  results.realCloudinaryUploadPassed = cloudinaryResponse.ok() && !!cloudinaryResult.secure_url && cloudinaryResult.secure_url.startsWith("https://res.cloudinary.com/lnp5bkml/");
+  results.cloudinaryAssetFolder = cloudinaryResult.asset_folder || null;
+  if (!results.realCloudinaryUploadPassed) throw new Error("Real Cloudinary upload failed: " + JSON.stringify(cloudinaryResult.error || cloudinaryResult));
   await desktop.waitForURL(url => url.hostname === "wa.me", { timeout:10000 });
-  results.customCloudinaryMockPassed = !!results.mockCloudinaryRequest;
-  results.customWhatsAppDataPassed = ["QA Customer","Fes","+212 600 123 456","A3","Matte finish please","https://res.cloudinary.com/qa-cloud/image/upload/v1/custom-poster.png","press Send"].every(part => results.customWhatsAppMessage.includes(part));
-  if (!results.customCloudinaryMockPassed || !results.customWhatsAppDataPassed) throw new Error("Custom poster upload/WhatsApp hand-off QA failed.");
+  results.customWhatsAppDataPassed = ["QA Customer","Fes","+212 600 123 456","A3","Matte finish please","https://res.cloudinary.com/lnp5bkml/","press Send"].every(part => results.customWhatsAppMessage.includes(part));
+  if (!results.realCloudinaryUploadPassed || !results.customWhatsAppDataPassed) throw new Error("Custom poster upload/WhatsApp hand-off QA failed.");
 
 
   const mobile = await browser.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true });
   mobile.on("pageerror", error => errors.push("mobile pageerror: " + error.message));
   mobile.on("console", message => { if (message.type() === "error") errors.push("mobile console: " + message.text()); });
-  await mobile.addInitScript(() => { window.TA3LII9A_CLOUDINARY = { cloudName:"qa-cloud", uploadPreset:"qa-preset" }; });
   await mobile.goto("http://127.0.0.1:4173/", { waitUntil:"domcontentloaded" });
   await mobile.evaluate(() => document.fonts.ready);
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
