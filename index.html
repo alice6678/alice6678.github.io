@@ -344,7 +344,7 @@
 <section class="hero" id="home" aria-labelledby="hero-title">
  <div class="hero-copy">
   <div class="eyebrow">THE ART OF YOUR SPACE · 2026</div>
-  <h1 id="hero-title">Ta3liii9a<span>Art, framed.</span></h1>
+  <h1 id="hero-title">Ta3liii9a<span>Posters muraux.</span></h1>
   <p class="hero-intro">فنّ تختاره. مساحة تعبّر عنك.</p>
   <div class="hero-actions"><a class="primary-link" href="#gallery">ادخل المعرض <span aria-hidden="true">↙</span></a><a class="text-link" href="#story">اكتشف الفكرة</a></div>
   <div class="hero-note"><b dir="ltr">01 / 04</b> CURATED ARTWORKS <span>·</span> 70 DH</div>
@@ -708,6 +708,8 @@ document.addEventListener("submit", function(event) {
      throw new Error(detail);
     }
     if(!/^https:\/\/res\.cloudinary\.com\//i.test(result.secure_url))throw new Error("Cloudinary did not return a valid secure image link. Please try again.");
+    ta3Track("custom_upload_success",{form_name:"custom_poster",upload_provider:"cloudinary"});
+    ta3Track("whatsapp_handoff",{channel:"whatsapp",conversion_stage:"inquiry_intent_not_purchase"});
     var message=["Hello Ta3liii9a, I would like to order a custom poster.","Full Name: "+values.name,"City: "+values.city,"Phone / WhatsApp: "+values.phone,"Poster Size: "+values.size,"Additional Notes: "+(values.notes||"None"),"Uploaded Image: "+result.secure_url,"","My image has been uploaded. I understand I must press Send in WhatsApp to complete this request."].join("\n");
     customMessage("Image uploaded successfully. WhatsApp is opening — press Send there to complete your request. Nothing has been sent to Ta3liii9a yet.","success");
     window.location.assign("https://wa.me/212658836033?text="+encodeURIComponent(message));
