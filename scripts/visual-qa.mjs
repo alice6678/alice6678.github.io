@@ -159,6 +159,11 @@ try {
     await route.fulfill({ status:200, contentType:"text/html", body:"<title>Mock WhatsApp hand-off</title>" });
   });
   await desktop.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  await desktop.exposeFunction("captureTa3Event", event => {
+    results.analyticsEvents = results.analyticsEvents || [];
+    results.analyticsEvents.push(event.event);
+  });
+  await desktop.evaluate(() => window.addEventListener("ta3liii9a:analytics", event => window.captureTa3Event(event.detail)));
   await desktop.evaluate(() => document.fonts.ready);
   await runSeoChecks(desktop, "desktop");
   await desktop.locator("#gallery").scrollIntoViewIfNeeded();
@@ -182,6 +187,8 @@ try {
   await desktop.locator('[data-filter="all"]').click();
   await desktop.locator(".art-card").first().locator(".art-hit").click();
   results.dialogOpened = await desktop.locator("#artDialog").evaluate(el => el.open);
+  results.productViewEventTracked = (results.analyticsEvents || []).includes("view_item");
+  if (!results.productViewEventTracked) throw new Error("Product view analytics event was not dispatched.");
   results.dialogOrderLink = await desktop.locator("#dialogBuy").getAttribute("href");
   if (!results.dialogOpened || !results.dialogOrderLink.includes("wa.me/212658836033")) throw new Error("Artwork dialog or WhatsApp order link failed.");
   await desktop.locator("#dialogClose").click();
@@ -243,6 +250,11 @@ try {
   if (!results.mockCloudinaryUploadPassed || !results.cloudinaryMockRequest?.hasFile || !results.cloudinaryMockRequest?.hasUploadPreset || !results.cloudinaryMockRequest?.hasAssetFolder) throw new Error("Mocked Cloudinary upload request/response validation failed: " + JSON.stringify({request:results.cloudinaryMockRequest,response:cloudinaryResult}));
   await desktop.waitForURL(url => url.hostname === "wa.me", { timeout:10000 });
   results.customWhatsAppDataPassed = ["QA Customer","Fes","+212 600 123 456","A3","Matte finish please","https://res.cloudinary.com/lnp5bkml/","press Send"].every(part => results.customWhatsAppMessage.includes(part));
+  await new Promise(resolve => setTimeout(resolve, 150));
+  results.customUploadAnalyticsTracked = (results.analyticsEvents || []).includes("custom_upload_success") &&
+    (results.analyticsEvents || []).includes("whatsapp_handoff") &&
+    (results.analyticsEvents || []).includes("custom_form_submit_attempt");
+  if (!results.customUploadAnalyticsTracked) throw new Error("Custom upload / WhatsApp handoff analytics events were not dispatched: " + JSON.stringify(results.analyticsEvents));
   if (!results.mockCloudinaryUploadPassed || !results.customWhatsAppDataPassed) throw new Error("Custom poster upload/WhatsApp hand-off QA failed.");
 
 
