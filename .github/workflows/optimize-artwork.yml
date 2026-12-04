@@ -4,10 +4,16 @@ on:
     branches:
       - audit/ta3liii9a-professional-refresh
     paths:
-      - 'anime_toji.png'
-      - 'maldini.png'
-      - 'alice_in_borderland.png'
-      - 'mpsy.png'
+      - 'Ta3liii9a_Posters/01_Crimson_Porsche_911_Studio.jpg'
+      - 'Ta3liii9a_Posters/02_The_Weeknd_After_Hours_Profile.jpg'
+      - 'Ta3liii9a_Posters/03_Kendrick_Lamar_Duckworth_Crown.jpg'
+      - 'Ta3liii9a_Posters/04_Frieren_Watercolor_Journey.jpg'
+      - 'Ta3liii9a_Posters/05_Cosmic_Chess_Ascension.jpg'
+      - 'Ta3liii9a_Posters/06_Socrates_Think_For_Yourself.jpg'
+      - 'Ta3liii9a_Posters/07_Blooming_Mind_Surreal_Portrait.jpg'
+      - 'Ta3liii9a_Posters/08_BMW_M4_Coupe_Specs_Edition.jpg'
+      - 'Ta3liii9a_Posters/09_Lose_Your_Mind_Cosmic_Vinyl.jpg'
+      - 'Ta3liii9a_Posters/10_The_Thinker_of_Athens.jpg'
       - 'scripts/optimize-artwork.mjs'
       - '.github/workflows/optimize-artwork.yml'
   workflow_dispatch:
@@ -32,14 +38,14 @@ jobs:
         run: npm install --no-save sharp
       - name: Create responsive WebP artwork
         run: node scripts/optimize-artwork.mjs
-      - name: Commit optimized artwork to this development branch
+      - name: Commit optimized derivatives to this development branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add anime_toji.webp maldini.webp alice_in_borderland.webp mpsy.webp
+          git add Ta3liii9a_Posters/optimized
           if git diff --cached --quiet; then
             echo "Artwork variants are already current."
           else
-            git commit -m "Optimize gallery artwork as WebP"
+            git commit -m "Add responsive WebP artwork derivatives"
             git push origin "HEAD:${{ github.ref_name }}"
           fi

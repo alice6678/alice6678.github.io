@@ -1,27 +1,42 @@
 import sharp from "sharp";
-import { stat } from "node:fs/promises";
-import { basename } from "node:path";
+import { mkdir, stat } from "node:fs/promises";
+import { basename, join } from "node:path";
 
-console.log("Preparing responsive WebP artwork variants.");
-
+const sourceDir = "Ta3liii9a_Posters";
+const outputDir = join(sourceDir, "optimized");
 const files = [
-  "anime_toji.png",
-  "maldini.png",
-  "alice_in_borderland.png",
-  "mpsy.png"
+  "01_Crimson_Porsche_911_Studio.jpg",
+  "02_The_Weeknd_After_Hours_Profile.jpg",
+  "03_Kendrick_Lamar_Duckworth_Crown.jpg",
+  "04_Frieren_Watercolor_Journey.jpg",
+  "05_Cosmic_Chess_Ascension.jpg",
+  "06_Socrates_Think_For_Yourself.jpg",
+  "07_Blooming_Mind_Surreal_Portrait.jpg",
+  "08_BMW_M4_Coupe_Specs_Edition.jpg",
+  "09_Lose_Your_Mind_Cosmic_Vinyl.jpg",
+  "10_The_Thinker_of_Athens.jpg"
 ];
+const widths = [480, 960, 1440];
+
+await mkdir(outputDir, { recursive: true });
+console.log("Creating responsive WebP derivatives; source artwork remains untouched.");
 
 for (const file of files) {
-  const output = file.replace(/\.png$/i, ".webp");
-  const before = await stat(file);
-  const result = await sharp(file)
-    .rotate()
-    .resize({ width: 1800, height: 2400, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 82, effort: 5, smartSubsample: true })
-    .toFile(output);
-  const ratio = ((1 - result.size / before.size) * 100).toFixed(1);
-  console.log(
-    basename(file) + " -> " + basename(output) + " | " + before.size + " -> " + result.size +
-    " bytes | " + ratio + "% smaller | " + result.width + "x" + result.height
-  );
+  const input = join(sourceDir, file);
+  const sourceStats = await stat(input);
+  const metadata = await sharp(input).metadata();
+  const base = basename(file, ".jpg");
+
+  for (const width of widths.filter(value => value < (metadata.width || 0))) {
+    const output = join(outputDir, base + "-" + width + ".webp");
+    const result = await sharp(input)
+      .rotate()
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 84, effort: 5, smartSubsample: true })
+      .toFile(output);
+    console.log(
+      base + " " + width + "w: " + sourceStats.size + " -> " +
+      result.size + " bytes (" + result.width + "x" + result.height + ")"
+    );
+  }
 }
