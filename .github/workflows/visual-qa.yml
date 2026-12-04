@@ -1,0 +1,41 @@
+name: Visual QA — Ta3liii9a gallery and Custom Studio retry
+on:
+  push:
+    branches:
+      - audit/ta3liii9a-professional-refresh
+    paths:
+      - 'index.html'
+      - 'scripts/visual-qa.mjs'
+      - '.github/workflows/visual-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: visual-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Run desktop and mobile browser QA
+        run: node scripts/visual-qa.mjs
+      - name: Upload browser screenshots and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ta3liii9a-browser-qa
+          path: artifacts/preview/
+          if-no-files-found: ignore
+          retention-days: 14

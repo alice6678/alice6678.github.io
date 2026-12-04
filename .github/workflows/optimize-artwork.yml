@@ -1,0 +1,51 @@
+name: Optimize Ta3liii9a artwork
+on:
+  push:
+    branches:
+      - audit/ta3liii9a-professional-refresh
+    paths:
+      - 'Ta3liii9a_Posters/01_Crimson_Porsche_911_Studio.jpg'
+      - 'Ta3liii9a_Posters/02_The_Weeknd_After_Hours_Profile.jpg'
+      - 'Ta3liii9a_Posters/03_Kendrick_Lamar_Duckworth_Crown.jpg'
+      - 'Ta3liii9a_Posters/04_Frieren_Watercolor_Journey.jpg'
+      - 'Ta3liii9a_Posters/05_Cosmic_Chess_Ascension.jpg'
+      - 'Ta3liii9a_Posters/06_Socrates_Think_For_Yourself.jpg'
+      - 'Ta3liii9a_Posters/07_Blooming_Mind_Surreal_Portrait.jpg'
+      - 'Ta3liii9a_Posters/08_BMW_M4_Coupe_Specs_Edition.jpg'
+      - 'Ta3liii9a_Posters/09_Lose_Your_Mind_Cosmic_Vinyl.jpg'
+      - 'Ta3liii9a_Posters/10_The_Thinker_of_Athens.jpg'
+      - 'scripts/optimize-artwork.mjs'
+      - '.github/workflows/optimize-artwork.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: artwork-optimization-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the development branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install image optimizer
+        run: npm install --no-save sharp
+      - name: Create responsive WebP artwork
+        run: node scripts/optimize-artwork.mjs
+      - name: Commit optimized derivatives to this development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Ta3liii9a_Posters/optimized
+          if git diff --cached --quiet; then
+            echo "Artwork variants are already current."
+          else
+            git commit -m "Add responsive WebP artwork derivatives"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ta3liii9a.netlify.app/sitemap.xml
