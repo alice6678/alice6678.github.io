@@ -157,10 +157,29 @@ try {
   results.mobileCustomFormVisible = await mobile.locator("#customPosterForm").isVisible();
   results.mobileCustomFormWidth = await mobile.locator("#customPosterForm").evaluate(el => Math.round(el.getBoundingClientRect().width));
   if (!results.mobileCustomFormVisible || results.mobileCustomFormWidth > 390) throw new Error("Custom poster form layout failed on mobile.");
-  await mobile.locator("#customImage").setInputFiles({ name:"mobile-art.png", mimeType:"image/png", buffer:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p5sAAAAASUVORK5CYII=","base64") });
+  await mobile.locator("#customImage").setInputFiles("Ta3liii9a_Posters/01_Crimson_Porsche_911_Studio.jpg");
   results.mobileCustomPreviewVisible = await mobile.locator("#customPreview").isVisible();
   if (!results.mobileCustomPreviewVisible) throw new Error("Mobile custom image preview did not appear.");
   await mobile.screenshot({ path:"artifacts/preview/mobile-custom-order.png" });
+  await mobile.locator("#customName").fill("Mobile QA Customer");
+  await mobile.locator("#customCity").fill("Fes");
+  await mobile.locator("#customPhone").fill("+212 600 123 456");
+  await mobile.locator("#customSize").selectOption({ label:"A4 — 21 × 29.7 cm" });
+  await mobile.locator("#customNotes").fill("Mobile upload test");
+  await mobile.route("https://wa.me/**", async route => {
+    const url = new URL(route.request().url());
+    results.mobileCustomWhatsAppMessage = url.searchParams.get("text") || "";
+    await route.fulfill({ status:200, contentType:"text/html", body:"<title>Mobile QA WhatsApp hand-off</title>" });
+  });
+  const mobileCloudinaryPromise = mobile.waitForResponse(response => response.url().includes("api.cloudinary.com/v1_1/lnp5bkml/image/upload"), { timeout:65000 });
+  await mobile.locator("#customSubmit").click();
+  const mobileCloudinaryResponse = await mobileCloudinaryPromise;
+  const mobileCloudinaryResult = await mobileCloudinaryResponse.json();
+  results.mobileRealCloudinaryUploadPassed = mobileCloudinaryResponse.ok() && !!mobileCloudinaryResult.secure_url && mobileCloudinaryResult.secure_url.startsWith("https://res.cloudinary.com/lnp5bkml/");
+  if (!results.mobileRealCloudinaryUploadPassed) throw new Error("Mobile real Cloudinary upload failed: " + JSON.stringify(mobileCloudinaryResult.error || mobileCloudinaryResult));
+  await mobile.waitForURL(url => url.hostname === "wa.me", { timeout:10000 });
+  results.mobileWhatsAppDataPassed = ["Mobile QA Customer","Fes","+212 600 123 456","A4","Mobile upload test","https://res.cloudinary.com/lnp5bkml/","press Send"].every(part => results.mobileCustomWhatsAppMessage.includes(part));
+  if (!results.mobileWhatsAppDataPassed) throw new Error("Mobile WhatsApp data hand-off failed.");
 
   await mobile.locator(".art-card").nth(3).locator(".art-hit").click();
   results.mobileDialogOpened = await mobile.locator("#artDialog").evaluate(el => el.open);
