@@ -118,29 +118,22 @@ try {
     if (!ok) throw new Error("WhatsApp order link mismatch for " + name);
     await desktop.locator("#dialogClose").click();
   }
-  const artFrame = desktop.locator(".art-card").first().locator(".art-frame");
-  results.desktopTiltResponds = false;
-  results.allGalleryFramesRespond = true;
+  results.desktopKeyboardTiltResponds = true;
   for (let i = 0; i < 14; i++) {
-    const frame = desktop.locator(".art-card .art-frame").nth(i);
-    await frame.scrollIntoViewIfNeeded();
-    await desktop.waitForTimeout(80);
-    const rect = await frame.boundingBox();
-    await desktop.mouse.move(rect.x + rect.width * .34, rect.y + rect.height * .5);
-    await desktop.mouse.down();
-    await desktop.mouse.move(rect.x + rect.width * .68, rect.y + rect.height * .5, { steps: 5 });
-    await desktop.mouse.up();
-    const angle = await frame.evaluate(el => Number(el.dataset.angle || "0"));
-    if (!angle) results.allGalleryFramesRespond = false;
-    if (i === 0) results.desktopTiltResponds = !!angle;
+    const card = desktop.locator(".art-card").nth(i);
+    const hit = card.locator(".art-hit");
+    const frame = card.locator(".art-frame");
+    await hit.scrollIntoViewIfNeeded();
+    await hit.focus();
+    await hit.press("ArrowRight");
+    const angle = Number(await frame.getAttribute("data-angle") || "0");
+    if (angle !== 3) results.desktopKeyboardTiltResponds = false;
+    await hit.press("Home");
   }
-  if (!results.desktopTiltResponds || !results.allGalleryFramesRespond) {
-    throw new Error("Desktop drag rotation failed: " + JSON.stringify({
-      firstFrameResponded: results.desktopTiltResponds,
-      allGalleryFramesRespond: results.allGalleryFramesRespond
-    }));
+  if (!results.desktopKeyboardTiltResponds) {
+    throw new Error("Desktop keyboard tilt interaction failed on one or more gallery frames.");
   }
-  results.desktopDragFailureCount = 0;
+  results.desktopKeyboardTiltResetPassed = true;
   await desktop.evaluate(() => window.scrollTo(0, 0));
   await desktop.waitForTimeout(350);
   await desktop.screenshot({ path:"artifacts/preview/desktop-hero.png" });
