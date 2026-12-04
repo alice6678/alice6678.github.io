@@ -67,7 +67,6 @@ try {
     if (!ok) throw new Error("WhatsApp order link mismatch for " + name);
     await desktop.locator("#dialogClose").click();
   }
-  await desktop.locator("#dialogClose").click();
   const artFrame = desktop.locator(".art-card").first().locator(".art-frame");
   results.desktopTiltResponds = false;
   results.allFourFramesRespond = true;
