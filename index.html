@@ -424,7 +424,7 @@ a{color:inherit}button{font:inherit}
    <div class="custom-order__fields">
     <label class="custom-order__field"><span>Full Name</span><input id="customName" name="name" type="text" autocomplete="name" placeholder="Your full name" maxlength="90" required></label>
     <label class="custom-order__field"><span>City</span><input id="customCity" name="city" type="text" autocomplete="address-level2" placeholder="Your city" maxlength="70" required></label>
-    <label class="custom-order__field custom-order__field--wide"><span>Phone / WhatsApp</span><input id="customPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+().\\s-]{8,22}" placeholder="+212 ..." maxlength="22" required></label>
+    <label class="custom-order__field custom-order__field--wide"><span>Phone / WhatsApp</span><input id="customPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+().\s-]{8,22}" placeholder="+212 ..." maxlength="22" required></label>
     <label class="custom-order__field custom-order__field--wide"><span>Poster Size</span>
      <select id="customSize" name="size" required>
       <option value="" selected disabled>Select your preferred size</option>
@@ -605,7 +605,7 @@ a{color:inherit}button{font:inherit}
   customFile.addEventListener("change",function(){
    var file=customFile.files&&customFile.files[0];
    if(!file){clearCustomImage();return;}
-   if(!/^image\\/(jpeg|png|webp)$/.test(file.type)){clearCustomImage();customMessage("Please choose a JPG, PNG or WEBP image.","error");return;}
+   if(!/^image\/(jpeg|png|webp)$/.test(file.type)){clearCustomImage();customMessage("Please choose a JPG, PNG or WEBP image.","error");return;}
    if(file.size>12*1024*1024){clearCustomImage();customMessage("This image is larger than 12 MB. Please choose a smaller file.","error");return;}
    if(previewUrl)URL.revokeObjectURL(previewUrl);
    previewUrl=URL.createObjectURL(file);customPreviewImage.src=previewUrl;customFileName.textContent=file.name;customPreview.hidden=false;
@@ -626,7 +626,7 @@ a{color:inherit}button{font:inherit}
     var result=await response.json();
     if(!response.ok||!result.secure_url)throw new Error(result.error&&result.error.message?result.error.message:"Image upload failed. Please try again.");
     var values={name:document.getElementById("customName").value.trim(),city:document.getElementById("customCity").value.trim(),phone:document.getElementById("customPhone").value.trim(),size:document.getElementById("customSize").value,notes:document.getElementById("customNotes").value.trim()};
-    var message=["Hello Ta3liii9a, I would like to order a custom poster.","Full Name: "+values.name,"City: "+values.city,"Phone / WhatsApp: "+values.phone,"Poster Size: "+values.size,"Additional Notes: "+(values.notes||"None"),"Uploaded Image: "+result.secure_url,"","Please note: I will press Send in WhatsApp to complete this request."].join("\\n");
+    var message=["Hello Ta3liii9a, I would like to order a custom poster.","Full Name: "+values.name,"City: "+values.city,"Phone / WhatsApp: "+values.phone,"Poster Size: "+values.size,"Additional Notes: "+(values.notes||"None"),"Uploaded Image: "+result.secure_url,"","Please note: I will press Send in WhatsApp to complete this request."].join("\n");
     customMessage("Image uploaded. WhatsApp is opening — press Send there to complete your request. Your request has not been sent yet.","success");
     window.location.assign("https://wa.me/212658836033?text="+encodeURIComponent(message));
    }catch(error){customMessage(error.message||"Something went wrong while uploading. Please try again.","error");customSubmit.disabled=false;customSubmit.querySelector("span").textContent="Submit Request";}
