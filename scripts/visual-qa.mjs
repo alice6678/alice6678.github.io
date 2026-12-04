@@ -244,6 +244,44 @@ try {
       results.duckworthFrame.transform !== "none") {
     throw new Error("DUCKWORTH complete-artwork framing check failed: " + JSON.stringify(results.duckworthFrame));
   }
+  results.weekndAfterHoursFrame = await desktop.locator('.art-card[data-id="7"] .art-frame').evaluate(frame => {
+    const mat = frame.querySelector(".art-mat");
+    const image = mat?.querySelector("img");
+    const style = getComputedStyle(image);
+    const matStyle = getComputedStyle(mat);
+    const frameRect = frame.getBoundingClientRect();
+    const matRect = mat.getBoundingClientRect();
+    const imageRect = image.getBoundingClientRect();
+    return {
+      source: image?.getAttribute("src") || "",
+      currentSrc: image?.currentSrc || "",
+      naturalWidth: image?.naturalWidth || 0,
+      naturalHeight: image?.naturalHeight || 0,
+      imageRatio: image?.naturalWidth && image?.naturalHeight ? image.naturalWidth / image.naturalHeight : 0,
+      frameRatio: frameRect.width / frameRect.height,
+      imageFit: style.objectFit,
+      imageTransform: style.transform,
+      matPadding: matStyle.padding,
+      matBackground: matStyle.backgroundColor,
+      matBoxShadow: matStyle.boxShadow,
+      imageCoverage: { width: imageRect.width / matRect.width, height: imageRect.height / matRect.height }
+    };
+  });
+  if (!results.weekndAfterHoursFrame.source.includes("02_The_Weeknd_After_Hours_Profile.jpg") ||
+      results.weekndAfterHoursFrame.naturalWidth < 1 ||
+      Math.abs(results.weekndAfterHoursFrame.imageRatio - 2/3) > 0.002 ||
+      Math.abs(results.weekndAfterHoursFrame.frameRatio - 2/3) > 0.003 ||
+      results.weekndAfterHoursFrame.imageFit !== "contain" ||
+      results.weekndAfterHoursFrame.imageTransform !== "none" ||
+      results.weekndAfterHoursFrame.matPadding !== "0px" ||
+      results.weekndAfterHoursFrame.matBackground !== "rgba(0, 0, 0, 0)" ||
+      results.weekndAfterHoursFrame.matBoxShadow !== "none" ||
+      results.weekndAfterHoursFrame.imageCoverage.width < 0.995 ||
+      results.weekndAfterHoursFrame.imageCoverage.height < 0.995) {
+    throw new Error("The Weeknd complete-artwork desktop framing failed: " + JSON.stringify(results.weekndAfterHoursFrame));
+  }
+  const weekndDesktopFrame = await desktop.locator('.art-card[data-id="7"] .art-frame').boundingBox();
+  if (weekndDesktopFrame) await desktop.screenshot({ path:"artifacts/preview/weeknd-after-hours-desktop.png", clip:weekndDesktopFrame });
   await desktop.locator("#story").scrollIntoViewIfNeeded();
   await desktop.waitForTimeout(500);
   await desktop.evaluate(() => window.scrollTo(0, 0));
@@ -397,6 +435,32 @@ try {
   await runSeoChecks(mobile, "mobile");
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
   await loadGalleryImages(mobile, "mobile");
+  results.weekndAfterHoursMobile = await mobile.locator('.art-card[data-id="7"] .art-frame').evaluate(frame => {
+    const mat = frame.querySelector(".art-mat");
+    const image = mat?.querySelector("img");
+    const frameRect = frame.getBoundingClientRect();
+    const matRect = mat.getBoundingClientRect();
+    const imageRect = image.getBoundingClientRect();
+    const style = getComputedStyle(image);
+    return {
+      source: image?.getAttribute("src") || "",
+      naturalWidth: image?.naturalWidth || 0,
+      naturalHeight: image?.naturalHeight || 0,
+      imageRatio: image?.naturalWidth && image?.naturalHeight ? image.naturalWidth / image.naturalHeight : 0,
+      frameRatio: frameRect.width / frameRect.height,
+      objectFit: style.objectFit,
+      imageCoverage: { width: imageRect.width / matRect.width, height: imageRect.height / matRect.height }
+    };
+  });
+  if (!results.weekndAfterHoursMobile.source.includes("02_The_Weeknd_After_Hours_Profile.jpg") ||
+      results.weekndAfterHoursMobile.naturalWidth < 1 ||
+      Math.abs(results.weekndAfterHoursMobile.imageRatio - 2/3) > 0.002 ||
+      Math.abs(results.weekndAfterHoursMobile.frameRatio - 2/3) > 0.003 ||
+      results.weekndAfterHoursMobile.objectFit !== "contain" ||
+      results.weekndAfterHoursMobile.imageCoverage.width < 0.995 ||
+      results.weekndAfterHoursMobile.imageCoverage.height < 0.995) {
+    throw new Error("The Weeknd complete-artwork mobile framing failed: " + JSON.stringify(results.weekndAfterHoursMobile));
+  }
   results.mobileProducts = await mobile.locator(".art-card").count();
   results.mobileOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   results.responsiveOverflowSweep = [];
@@ -432,6 +496,9 @@ try {
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(450);
   await mobile.screenshot({ path:"artifacts/preview/mobile-gallery.png" });
+  const weekndMobileFrame = await mobile.locator('.art-card[data-id="7"] .art-frame').boundingBox();
+  if (weekndMobileFrame) await mobile.screenshot({ path:"artifacts/preview/weeknd-after-hours-mobile.png", clip:weekndMobileFrame });
+
   await mobile.locator("#story").scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(350);
   results.mobileCustomFormVisible = await mobile.locator("#customPosterForm").isVisible();
