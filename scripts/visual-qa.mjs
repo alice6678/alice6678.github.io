@@ -159,6 +159,15 @@ try {
     await route.fulfill({ status:200, contentType:"text/html", body:"<title>Mock WhatsApp hand-off</title>" });
   });
   await desktop.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  results.desktopOverflow = await desktop.evaluate(() => ({
+    viewportWidth: window.innerWidth,
+    documentWidth: document.documentElement.scrollWidth,
+    bodyWidth: document.body.scrollWidth
+  }));
+  if (results.desktopOverflow.documentWidth > results.desktopOverflow.viewportWidth + 1 ||
+      results.desktopOverflow.bodyWidth > results.desktopOverflow.viewportWidth + 1) {
+    throw new Error("Desktop horizontal overflow detected: " + JSON.stringify(results.desktopOverflow));
+  }
   await desktop.exposeFunction("captureTa3Event", event => {
     results.analyticsEvents = results.analyticsEvents || [];
     results.analyticsEvents.push(event.event);
@@ -168,6 +177,53 @@ try {
   await runSeoChecks(desktop, "desktop");
   await desktop.locator("#gallery").scrollIntoViewIfNeeded();
   await loadGalleryImages(desktop, "desktop");
+  results.heroFrameImage = await desktop.evaluate(() => {
+    const image = document.querySelector(".hero-frame .frame-mat img");
+    const mat = image?.closest(".frame-mat");
+    const style = image ? getComputedStyle(image) : null;
+    const left = document.querySelector(".side-frame:not(.right) img")?.getAttribute("src") || "";
+    const right = document.querySelector(".side-frame.right img")?.getAttribute("src") || "";
+    return {
+      src: image?.getAttribute("src") || "",
+      alt: image?.getAttribute("alt") || "",
+      naturalWidth: image?.naturalWidth || 0,
+      naturalHeight: image?.naturalHeight || 0,
+      imageToMatWidthRatio: image && mat ? Number((image.getBoundingClientRect().width / mat.clientWidth).toFixed(3)) : 0,
+      objectFit: style?.objectFit || "",
+      transform: style?.transform || "",
+      leftPosterSrc: left,
+      rightPosterSrc: right
+    };
+  });
+  if (!results.heroFrameImage.src.includes("07_Blooming_Mind_Surreal_Portrait.jpg") ||
+      !results.heroFrameImage.alt.includes("Blooming Mind") ||
+      results.heroFrameImage.naturalWidth < 1 ||
+      results.heroFrameImage.imageToMatWidthRatio < 0.86 ||
+      results.heroFrameImage.imageToMatWidthRatio > 0.90 ||
+      results.heroFrameImage.objectFit !== "contain" ||
+      results.heroFrameImage.transform !== "none" ||
+      !results.heroFrameImage.leftPosterSrc.includes("anime_toji") ||
+      !results.heroFrameImage.rightPosterSrc.includes("maldini")) {
+    throw new Error("Hero poster sizing/source isolation check failed: " + JSON.stringify(results.heroFrameImage));
+  }
+  results.duckworthFrame = await desktop.locator('.art-card[data-id="8"] .art-frame').evaluate(frame => {
+    const image = frame.querySelector("img");
+    const style = getComputedStyle(image);
+    return {
+      source: image?.getAttribute("src") || "",
+      naturalWidth: image?.naturalWidth || 0,
+      naturalHeight: image?.naturalHeight || 0,
+      objectFit: style.objectFit,
+      transform: style.transform,
+      aspectRatio: getComputedStyle(frame).aspectRatio
+    };
+  });
+  if (!results.duckworthFrame.source.includes("03_Kendrick_Lamar_Duckworth_Crown.jpg") ||
+      results.duckworthFrame.naturalWidth < 1 ||
+      results.duckworthFrame.objectFit !== "contain" ||
+      results.duckworthFrame.transform !== "none") {
+    throw new Error("DUCKWORTH complete-artwork framing check failed: " + JSON.stringify(results.duckworthFrame));
+  }
   await desktop.locator("#story").scrollIntoViewIfNeeded();
   await desktop.waitForTimeout(500);
   await desktop.evaluate(() => window.scrollTo(0, 0));
@@ -321,6 +377,21 @@ try {
   await loadGalleryImages(mobile, "mobile");
   results.mobileProducts = await mobile.locator(".art-card").count();
   results.mobileOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  results.responsiveOverflowSweep = [];
+  for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1440]) {
+    await mobile.setViewportSize({ width, height: 844 });
+    const metrics = await mobile.evaluate(() => ({
+      viewportWidth: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      bodyWidth: document.body.scrollWidth
+    }));
+    results.responsiveOverflowSweep.push(metrics);
+  }
+  await mobile.setViewportSize({ width: 390, height: 844 });
+  const overflowWidth = results.responsiveOverflowSweep.find(item =>
+    item.documentWidth > item.viewportWidth + 1 || item.bodyWidth > item.viewportWidth + 1
+  );
+  if (overflowWidth) throw new Error("Horizontal overflow in responsive viewport sweep: " + JSON.stringify(overflowWidth));
   results.mobileTouchAction = await mobile.locator(".art-hit").first().evaluate(el => getComputedStyle(el).touchAction);
   results.mobileTouchRotation = await mobile.locator(".art-card").first().locator(".art-frame").evaluate(el => {
     const r = el.getBoundingClientRect();
