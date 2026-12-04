@@ -294,6 +294,96 @@ a{color:inherit}button{font:inherit}
 @media(max-width:390px){#story .custom-order__fields{grid-template-columns:1fr}#story .custom-order__field--wide{grid-column:auto}#story .custom-order__form-heading span+span{max-width:125px}}
 
 
+
+/* Ta3liii9a Custom Studio — isolated to #story */
+#story.custom-story{display:block;min-height:0;overflow:hidden;padding:clamp(72px,8vw,112px) clamp(20px,7vw,110px) clamp(78px,9vw,124px);background:radial-gradient(ellipse at 50% 0%,rgba(199,166,106,.105),transparent 42%),linear-gradient(180deg,#10100e 0%,#090908 78%);border-top:1px solid rgba(199,166,106,.14)}
+#story .custom-studio__head{max-width:1120px;margin:0 auto clamp(30px,4vw,52px);text-align:center}
+#story .custom-studio__head .kicker{display:inline-flex;justify-content:center;font-size:9px;letter-spacing:.24em}
+#story .custom-studio__head h2{margin:12px 0 4px;color:#eee7d9;font:500 clamp(36px,5vw,62px)/1.2 var(--sans);letter-spacing:-.035em}
+#story .custom-studio__head h2 em{color:var(--gold-hi);font:italic 500 1em var(--serif)}
+#story .custom-studio__head p{margin:0;color:#a49a88;font:300 14px/1.8 var(--sans)}
+#story .custom-order__layout{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:clamp(28px,5vw,76px);align-items:center}
+#story .custom-order__upload-column{min-width:0}
+#story .custom-studio__stage{position:relative;min-height:590px;padding:58px clamp(18px,4vw,52px) 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;background:radial-gradient(ellipse at 50% 39%,rgba(218,181,115,.11),transparent 48%),linear-gradient(145deg,#171612,#0d0d0b 72%);border:1px solid rgba(199,166,106,.13);box-shadow:inset 0 1px rgba(255,255,255,.025),0 28px 65px rgba(0,0,0,.22)}
+#story .custom-studio__stage:before{content:"";position:absolute;inset:14px;border:1px solid rgba(199,166,106,.055);pointer-events:none}
+#story .custom-studio__light{position:absolute;top:4%;left:50%;width:72%;height:53%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(236,207,155,.16),rgba(199,166,106,.045) 42%,transparent 72%);filter:blur(15px);z-index:-1;pointer-events:none}
+#story .custom-studio__wall-mark{position:absolute;top:25px;left:28px;right:28px;display:flex;justify-content:space-between;color:#81745e;font:9px "DM Sans",sans-serif;letter-spacing:.19em}
+#story .custom-studio__wall-mark span{color:#a28a5e}
+#story .custom-order__upload{position:relative;width:min(100%,370px);min-height:0;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:22px;cursor:pointer;text-align:center}
+#story .custom-order__upload:hover{background:none}
+#story .custom-order__upload[hidden]{display:none}
+#story .custom-studio__frame{position:relative;display:block;width:min(100%,310px);aspect-ratio:3/4;padding:clamp(10px,1.3vw,15px);background:linear-gradient(132deg,#ead7aa 0%,#80623a 9%,#d7bd87 19%,#4e3b22 43%,#d9c18e 66%,#74562e 86%,#e8d6ac 100%);box-shadow:inset 0 0 0 1px rgba(255,245,220,.82),inset 0 0 0 4px rgba(58,42,20,.9),0 25px 36px rgba(0,0,0,.58),0 0 38px rgba(203,168,105,.08);transform:perspective(1000px) rotateY(-3deg) rotateZ(-.6deg);transition:transform .65s var(--ease),box-shadow .65s var(--ease)}
+#story .custom-order__upload:hover .custom-studio__frame{transform:perspective(1000px) rotateY(0) rotateZ(0) translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,245,220,.9),inset 0 0 0 4px rgba(58,42,20,.9),0 32px 44px rgba(0,0,0,.64),0 0 44px rgba(203,168,105,.12)}
+#story .custom-studio__mat{position:relative;display:block;width:100%;height:100%;padding:clamp(9px,1.2vw,14px);background:linear-gradient(145deg,#17140e,#2a2419 50%,#0d0c0a);box-shadow:inset 0 0 0 1px rgba(255,239,205,.17)}
+#story .custom-studio__art{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,rgba(207,170,106,.2),transparent 38%),linear-gradient(160deg,#25231d,#11110f 66%,#1c1913);box-shadow:inset 0 0 0 1px rgba(230,207,164,.15)}
+#story .custom-studio__art:before{content:"";position:absolute;inset:8%;border:1px solid rgba(210,181,126,.2)}
+#story .custom-studio__art-orbit{position:absolute;width:64%;aspect-ratio:1;border:1px solid rgba(213,184,129,.35);border-radius:50%;left:18%;top:15%;box-shadow:0 0 34px rgba(204,168,103,.08),inset 0 0 30px rgba(204,168,103,.04)}
+#story .custom-studio__art-sun{position:absolute;width:29%;aspect-ratio:1;border-radius:50%;left:35.5%;top:32%;background:radial-gradient(circle at 35% 30%,#d9c18e,#967748 56%,#403522 100%);box-shadow:0 0 45px rgba(209,173,111,.18)}
+#story .custom-studio__art-line{position:absolute;width:1px;height:65%;left:50%;top:16%;background:linear-gradient(transparent,rgba(223,199,151,.5),transparent);transform:rotate(34deg)}
+#story .custom-studio__art-caption{position:absolute;left:0;right:0;bottom:11%;color:#b9a47c;font:9px/1.8 "DM Sans",sans-serif;letter-spacing:.28em;text-align:center}
+#story .custom-studio__art-caption i{color:#e4d4b2;font:italic 500 15px var(--serif);letter-spacing:.13em}
+#story .custom-studio__upload-copy{display:grid;gap:6px}
+#story .custom-studio__upload-copy strong{color:#e9e1d2;font:500 17px var(--sans)}
+#story .custom-studio__upload-copy>span{color:#a69c8b;font:12px var(--sans)}
+#story .custom-studio__upload-copy small{margin-top:5px;color:#827866;font:9px "DM Sans",sans-serif;letter-spacing:.15em}
+#story .custom-order__file{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#story .custom-order__file:focus-visible+#customUploadArea{outline:2px solid var(--gold-hi);outline-offset:7px}
+#story .custom-order__preview{width:min(100%,370px);margin:0;animation:customPosterReveal .65s var(--ease) both}
+#story .custom-order__preview[hidden]{display:none}
+@keyframes customPosterReveal{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+#story .custom-studio__frame--preview{width:100%;aspect-ratio:3/4;overflow:hidden}
+#story .custom-studio__frame--preview .custom-studio__mat{overflow:hidden}
+#story .custom-studio__frame--preview img{display:block;width:100%;height:100%;object-fit:contain;background:#0a0908;animation:customImageSettle .7s var(--ease) both}
+@keyframes customImageSettle{from{opacity:.45;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+#story .custom-studio__glass{position:absolute;inset:14px;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.15),transparent 26%,transparent 72%,rgba(255,255,255,.035));mix-blend-mode:screen}
+#story .custom-order__preview-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px 0;color:#a79d8c;font:10px "DM Sans",sans-serif}
+#story .custom-order__preview-meta>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#story .custom-studio__image-actions{display:flex;gap:17px;flex-shrink:0}
+#story .custom-studio__image-actions label,#story .custom-studio__image-actions button{padding:0;border:0;background:none;color:var(--gold-hi);font:11px "DM Sans",sans-serif;cursor:pointer;text-underline-offset:4px}
+#story .custom-studio__image-actions label:hover,#story .custom-studio__image-actions button:hover{text-decoration:underline}
+#story .custom-studio__stage-foot{width:100%;display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:28px;color:#746b5b;font:8px "DM Sans",sans-serif;letter-spacing:.16em}
+#story .custom-order__upload-note{margin:13px 0 0;color:#827969;font-size:11px;line-height:1.8;text-align:center}
+#story .custom-order__form{padding:clamp(20px,3vw,34px);border:1px solid rgba(199,166,106,.16);background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.006));box-shadow:0 22px 55px rgba(0,0,0,.16)}
+#story .custom-studio__form-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px;padding-bottom:17px;border-bottom:1px solid var(--line);color:var(--gold-hi);font:10px "DM Sans",sans-serif;letter-spacing:.15em}
+#story .custom-studio__form-top i{color:#71634c;font-style:normal;padding:0 3px}
+#story .custom-studio__form-top span+span{color:#a69c8b;font:12px var(--sans);letter-spacing:0}
+#story .custom-order__fields{display:grid;grid-template-columns:1fr 1fr;gap:19px 13px}
+#story .custom-order__field{display:grid;gap:8px;min-width:0;color:#e5ddce;font:500 12px var(--sans)}
+#story .custom-order__field--wide{grid-column:1/-1}
+#story .custom-order__field small{margin-left:7px;color:#8f8574;font:9px "DM Sans",sans-serif;letter-spacing:.1em}
+#story .custom-order__field input,#story .custom-order__field select,#story .custom-order__field textarea{width:100%;min-width:0;border:1px solid rgba(217,190,140,.16);border-radius:0;background:rgba(8,8,7,.72);color:var(--paper);padding:12px 13px;font:400 13px var(--sans);outline:none;transition:border-color .25s,background .25s,box-shadow .25s}
+#story .custom-order__field input,#story .custom-order__field select{min-height:48px}
+#story .custom-order__field textarea{resize:vertical;min-height:88px;line-height:1.7}
+#story .custom-order__field input::placeholder,#story .custom-order__field textarea::placeholder{color:#70695e}
+#story .custom-order__field input:focus,#story .custom-order__field select:focus,#story .custom-order__field textarea:focus{border-color:rgba(229,208,160,.68);background:#10100d;box-shadow:0 0 0 3px rgba(199,166,106,.07)}
+#story .custom-order__field select:invalid{color:#827969}
+#story .custom-order__submit{width:100%;margin-top:24px;padding:16px 18px;border:1px solid var(--gold-hi);background:linear-gradient(110deg,#d9c18e,#ead9b5);color:#17130c;display:flex;justify-content:space-between;align-items:center;font:700 13px var(--sans);cursor:pointer;box-shadow:0 9px 25px rgba(199,166,106,.12);transition:filter .25s,transform .25s,box-shadow .25s}
+#story .custom-order__submit:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 13px 30px rgba(199,166,106,.18)}
+#story .custom-order__submit:disabled{opacity:.62;cursor:wait}
+#story .custom-order__submit span+span{font:20px "DM Sans",sans-serif}
+#story .custom-order__status{margin:13px 0 0;color:#948a79;font-size:11px;line-height:1.9}
+#story .custom-order__status strong{color:var(--gold-hi);font-weight:600}
+#story .custom-order__status[data-state="error"]{color:#e5a49a}
+#story .custom-order__status[data-state="success"]{color:#c9bd9e}
+@media(max-width:850px){#story .custom-order__layout{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:24px}#story .custom-studio__stage{min-height:520px;padding-inline:16px}#story .custom-studio__frame{width:min(100%,280px)}}
+@media(max-width:720px){
+ #story.custom-story{padding:66px 18px 78px}
+ #story .custom-studio__head{margin-bottom:25px}
+ #story .custom-studio__head h2{font-size:clamp(34px,9vw,46px)}
+ #story .custom-studio__head p{font-size:13px}
+ #story .custom-order__layout{grid-template-columns:1fr;gap:27px}
+ #story .custom-studio__stage{min-height:0;padding:52px 18px 18px}
+ #story .custom-studio__wall-mark{top:20px;left:20px;right:20px;font-size:8px}
+ #story .custom-studio__frame{width:min(72vw,290px)}
+ #story .custom-order__preview{width:min(72vw,290px)}
+ #story .custom-studio__stage-foot{padding-top:24px;font-size:7px}
+ #story .custom-order__form{padding:22px 17px}
+ #story .custom-order__fields{gap:16px 11px}
+ #story .custom-order__field input,#story .custom-order__field select,#story .custom-order__field textarea{font-size:16px}
+}
+@media(max-width:390px){#story .custom-order__fields{grid-template-columns:1fr}#story .custom-order__field--wide{grid-column:auto}#story .custom-studio__frame,#story .custom-order__preview{width:min(78vw,270px)}}
+@media(prefers-reduced-motion:reduce){#story .custom-order__preview,#story .custom-studio__frame,#story .custom-studio__frame--preview img{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -400,43 +490,41 @@ a{color:inherit}button{font:inherit}
  </div>
  <div class="gesture-note reveal"><span>↔</span> اسحب الإطارات · مرّر للتجوّل داخل المعرض</div>
 </section>
-<section class="section interlude custom-story" id="story" aria-labelledby="custom-order-title" dir="ltr">
- <div class="custom-story__intro reveal">
-  <span class="kicker">A SMALL GALLERY, A PERSONAL STATEMENT</span>
-  <h2 class="custom-story__arabic">«اجعل مساحتك تشبهك.»</h2>
-  <p class="custom-story__lead">Your idea, your image, your own piece of art. Share the design you have in mind and let us make it yours.</p>
-  <div class="custom-story__title"><span class="kicker">YOUR IDEA · OUR CANVAS</span><h2 id="custom-order-title">MAKE IT <em>YOURS.</em></h2></div>
-  <p class="custom-story__description">Have a design in mind? Upload your image and let us turn it into a poster made just for you.</p>
+<section class="section custom-story" id="story" aria-labelledby="custom-order-title" dir="ltr">
+ <div class="custom-studio__head reveal">
+  <span class="kicker">TA3LII I9A · CUSTOM STUDIO</span>
+  <h2 id="custom-order-title">اصنع <em>بوسترك.</em></h2>
+  <p>صورتك داخل إطار يستحقها.</p>
  </div>
  <div class="custom-order__layout">
   <div class="custom-order__upload-column">
-   <label class="custom-order__field-label" for="customImage">YOUR ARTWORK <span>· REQUIRED</span></label>
-   <label class="custom-order__upload" for="customImage" id="customUploadArea">
-    <span class="custom-order__upload-icon" aria-hidden="true">＋</span>
-    <strong>Choose an image</strong><span>From your phone or computer</span>
-    <small>JPG, PNG or WEBP · Up to 12 MB</small>
-   </label>
-   <input class="custom-order__file" id="customImage" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
-   <div class="custom-order__preview" id="customPreview" hidden>
-    <img id="customPreviewImage" alt="Preview of your selected custom poster image">
-    <div class="custom-order__preview-meta"><span id="customFileName"></span><button type="button" id="customRemoveImage">Remove image</button></div>
+   <div class="custom-studio__stage">
+    <div class="custom-studio__light"></div>
+    <div class="custom-studio__wall-mark">THE PERSONAL EDITION <span>01 / 01</span></div>
+    <label class="custom-order__upload" for="customImage" id="customUploadArea">
+     <span class="custom-studio__frame" aria-hidden="true"><span class="custom-studio__mat"><span class="custom-studio__art"><span class="custom-studio__art-orbit"></span><span class="custom-studio__art-sun"></span><span class="custom-studio__art-line"></span><span class="custom-studio__art-caption">YOUR ART<br><i>STARTS HERE</i></span></span></span></span>
+     <span class="custom-studio__upload-copy"><strong>أضف صورتك إلى الإطار</strong><span>اضغط لاختيار صورة من جهازك</span><small>JPG · PNG · WEBP &nbsp; / &nbsp; MAX 12 MB</small></span>
+    </label>
+    <input class="custom-order__file" id="customImage" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+    <div class="custom-order__preview" id="customPreview" hidden>
+     <div class="custom-studio__frame custom-studio__frame--preview"><div class="custom-studio__mat"><img id="customPreviewImage" alt="Preview of your selected custom poster image"></div><span class="custom-studio__glass" aria-hidden="true"></span></div>
+     <div class="custom-order__preview-meta"><span id="customFileName"></span><span class="custom-studio__image-actions"><label for="customImage" id="customReplaceImage">Replace</label><button type="button" id="customRemoveImage">Remove</button></span></div>
+    </div>
+    <div class="custom-studio__stage-foot"><span>01 — YOUR ARTWORK</span><span>AN ORIGINAL, MADE PERSONAL</span></div>
    </div>
-   <p class="custom-order__upload-note">Choose a clear, high-resolution image for the best print result.</p>
+   <p class="custom-order__upload-note">صورة واضحة تمنح طباعة أجمل.</p>
   </div>
   <form class="custom-order__form" id="customPosterForm" novalidate>
-   <div class="custom-order__form-heading"><span>01 — THE DETAILS</span><span>REQUIRED UNLESS OPTIONAL</span></div>
+   <div class="custom-studio__form-top"><span>02 <i>/</i> THE DETAILS</span><span>أخبرنا عن طلبك</span></div>
    <div class="custom-order__fields">
     <label class="custom-order__field"><span>Full Name</span><input id="customName" name="name" type="text" autocomplete="name" placeholder="Your full name" maxlength="90" required></label>
     <label class="custom-order__field"><span>City</span><input id="customCity" name="city" type="text" autocomplete="address-level2" placeholder="Your city" maxlength="70" required></label>
     <label class="custom-order__field custom-order__field--wide"><span>Phone / WhatsApp</span><input id="customPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+().\s-]{8,22}" placeholder="+212 ..." maxlength="22" required></label>
-    <label class="custom-order__field custom-order__field--wide"><span>Poster Size</span><select id="customSize" name="size" required>
-     <option value="" selected disabled>Select your preferred size</option>
-     <option value="A4 — 21 × 29.7 cm">A4 — 21 × 29.7 cm</option><option value="A3 — 29.7 × 42 cm">A3 — 29.7 × 42 cm</option><option value="A2 — 42 × 59.4 cm">A2 — 42 × 59.4 cm</option><option value="30 × 40 cm">30 × 40 cm</option><option value="40 × 60 cm">40 × 60 cm</option><option value="50 × 70 cm">50 × 70 cm</option>
-    </select></label>
+    <label class="custom-order__field custom-order__field--wide"><span>Poster Size</span><select id="customSize" name="size" required><option value="" selected disabled>Select your preferred size</option><option value="A4 — 21 × 29.7 cm">A4 — 21 × 29.7 cm</option><option value="A3 — 29.7 × 42 cm">A3 — 29.7 × 42 cm</option><option value="A2 — 42 × 59.4 cm">A2 — 42 × 59.4 cm</option><option value="30 × 40 cm">30 × 40 cm</option><option value="40 × 60 cm">40 × 60 cm</option><option value="50 × 70 cm">50 × 70 cm</option></select></label>
     <label class="custom-order__field custom-order__field--wide"><span>Additional Notes <small>OPTIONAL</small></span><textarea id="customNotes" name="notes" rows="3" maxlength="600" placeholder="Tell us about your idea, colors or any details..."></textarea></label>
    </div>
-   <button class="custom-order__submit" id="customSubmit" type="submit"><span>Submit Request</span><span aria-hidden="true">↗</span></button>
-   <p class="custom-order__status" id="customOrderStatus" role="status" aria-live="polite">After the image uploads, WhatsApp will open with your details. Press <strong>Send</strong> there to complete your request.</p>
+   <button class="custom-order__submit" id="customSubmit" type="submit"><span>Continue to WhatsApp</span><span aria-hidden="true">↗</span></button>
+   <p class="custom-order__status" id="customOrderStatus" role="status" aria-live="polite">سيتم رفع الصورة أولاً، ثم تفتح WhatsApp لتراجع الطلب وتضغط إرسال بنفسك.</p>
   </form>
  </div>
 </section>
@@ -600,6 +688,7 @@ a{color:inherit}button{font:inherit}
  var customForm=document.getElementById("customPosterForm");
  if(customForm){
   var customFile=document.getElementById("customImage");
+  var customUploadArea=document.getElementById("customUploadArea");
   var customPreview=document.getElementById("customPreview");
   var customPreviewImage=document.getElementById("customPreviewImage");
   var customFileName=document.getElementById("customFileName");
@@ -608,7 +697,7 @@ a{color:inherit}button{font:inherit}
   var previewUrl=null;
   function customMessage(message,state){customStatus.textContent=message;customStatus.dataset.state=state||"";}
   function clearCustomImage(){
-   customFile.value="";customPreview.hidden=true;customPreviewImage.removeAttribute("src");customFileName.textContent="";
+   customFile.value="";customPreview.hidden=true;customUploadArea.hidden=false;customPreviewImage.removeAttribute("src");customFileName.textContent="";
    if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
   }
   customFile.addEventListener("change",function(){
@@ -617,7 +706,7 @@ a{color:inherit}button{font:inherit}
    if(!/^image\/(jpeg|png|webp)$/.test(file.type)){clearCustomImage();customMessage("Unsupported file type. Please choose a JPG, PNG or WEBP image.","error");return;}
    if(file.size>12*1024*1024){clearCustomImage();customMessage("This image is larger than 12 MB. Please choose a smaller file.","error");return;}
    if(previewUrl)URL.revokeObjectURL(previewUrl);
-   previewUrl=URL.createObjectURL(file);customPreviewImage.src=previewUrl;customFileName.textContent=file.name;customPreview.hidden=false;
+   previewUrl=URL.createObjectURL(file);customPreviewImage.src=previewUrl;customFileName.textContent=file.name;customPreview.hidden=false;customUploadArea.hidden=true;
    customMessage("Image selected. Complete your details below.","");
   });
   document.getElementById("customRemoveImage").addEventListener("click",clearCustomImage);
