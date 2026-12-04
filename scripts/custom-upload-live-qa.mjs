@@ -34,5 +34,7 @@ try{
   results.push({case:t.name,device:t.vp.width<500?"mobile":"desktop",original_bytes:originalBytes,uploaded_bytes:prep.prepared_bytes,reduction_percent:prep.reduction_percent,mime_type:prep.mime_type,dimensions:t.w+"x"+t.h,transparency_preserved:prep.transparency_preserved,cloudinary_http:cloudStatus,upload_duration_ms:done.upload_duration_ms,real_intermediate_progress:progress,whatsapp_handoff:true});
   await ctx.close();
  }
- await mkdir("artifacts",{recursive:true});\n await writeFile("artifacts/custom-upload-live-qa.json",JSON.stringify({live_cloudinary_tests:"PASS",mocking:false,results},null,2));\n console.log(JSON.stringify({live_cloudinary_tests:"PASS",mocking:false,results},null,2));
+ await mkdir("artifacts",{recursive:true});
+ await writeFile("artifacts/custom-upload-live-qa.json",JSON.stringify({live_cloudinary_tests:"PASS",mocking:false,results},null,2));
+ console.log(JSON.stringify({live_cloudinary_tests:"PASS",mocking:false,results},null,2));
 }finally{await browser.close();await new Promise(r=>server.close(r));}
