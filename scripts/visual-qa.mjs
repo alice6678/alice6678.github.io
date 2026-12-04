@@ -73,6 +73,82 @@ async function mockCloudinaryUpload(page, resultKey) {
     });
   });
 }
+
+async function runSeoChecks(page, prefix) {
+  const data = await page.evaluate(() => {
+    const canonical = document.querySelector('link[rel="canonical"]')?.href || "";
+    const jsonLd = [...document.querySelectorAll('script[type="application/ld+json"]')].map(node => {
+      try { return JSON.parse(node.textContent); } catch { return null; }
+    }).filter(Boolean);
+    const graph = jsonLd.flatMap(item => item["@graph"] || [item]);
+    const itemList = graph.find(item => item["@type"] === "ItemList");
+    const productCount = itemList?.itemListElement?.filter(entry => entry.item?.["@type"] === "Product").length || 0;
+    const productCards = [...document.querySelectorAll("#artGrid .art-card")];
+    return {
+      title: document.title,
+      description: document.querySelector('meta[name="description"]')?.content || "",
+      canonical,
+      ogUrl: document.querySelector('meta[property="og:url"]')?.content || "",
+      ogImage: document.querySelector('meta[property="og:image"]')?.content || "",
+      twitterCard: document.querySelector('meta[name="twitter:card"]')?.content || "",
+      h1Count: document.querySelectorAll("h1").length,
+      h2Count: document.querySelectorAll("h2").length,
+      h3Count: document.querySelectorAll("h3").length,
+      productCount: productCards.length,
+      productAltCount: productCards.filter(card => {
+        const img = card.querySelector("img");
+        return !!img && !!img.getAttribute("alt")?.trim();
+      }).length,
+      uniqueDescriptions: new Set(productCards.map(card => card.querySelector(".art-seo-description")?.textContent.trim()).filter(Boolean)).size,
+      internalLinks: [...document.querySelectorAll('a[href^="#"]')].length,
+      schemaProductCount: productCount,
+      buttonsWithoutAccessibleName: [...document.querySelectorAll("button")].filter(button => !button.getAttribute("aria-label") && !button.getAttribute("aria-labelledby") && !(button.innerText || "").trim()).length,
+      formControlsWithoutLabels: [...document.querySelectorAll("#story input:not([type=hidden]), #story select, #story textarea")].filter(control => !control.labels?.length && !control.getAttribute("aria-label") && !control.getAttribute("aria-labelledby")).length
+    };
+  });
+  const timing = await page.evaluate(() => {
+    const nav = performance.getEntriesByType("navigation")[0];
+    const resources = performance.getEntriesByType("resource");
+    return {
+      domContentLoadedMs: nav ? Math.round(nav.domContentLoadedEventEnd) : null,
+      loadEventMs: nav ? Math.round(nav.loadEventEnd) : null,
+      resourceTransferBytes: resources.reduce((sum, item) => sum + (item.transferSize || 0), 0),
+      imageResourceCount: resources.filter(item => /\.(webp|png|jpe?g)(\?|$)/i.test(item.name)).length
+    };
+  });
+  results[prefix + "Performance"] = timing;
+  results[prefix + "Accessibility"] = {
+    buttonsWithoutAccessibleName: data.buttonsWithoutAccessibleName,
+    formControlsWithoutLabels: data.formControlsWithoutLabels,
+    productImagesWithAlt: data.productAltCount
+  };
+  results[prefix + "SeoAudit"] = data;
+  if (data.buttonsWithoutAccessibleName !== 0 || data.formControlsWithoutLabels !== 0) {
+    throw new Error(prefix + " accessibility name/label check failed: " + JSON.stringify(results[prefix + "Accessibility"]));
+  }
+  if (!data.title || data.title.length > 65 || !data.description || data.description.length > 170 ||
+      data.canonical !== "https://ta3liii9a.netlify.app/" || data.ogUrl !== data.canonical ||
+      !data.ogImage.startsWith(data.canonical) || data.twitterCard !== "summary_large_image" ||
+      data.h1Count !== 1 || data.h2Count < 2 || data.h3Count < 14 ||
+      data.productCount !== 14 || data.productAltCount !== 14 ||
+      data.uniqueDescriptions !== 14 || data.schemaProductCount !== 14 || data.internalLinks < 2) {
+    throw new Error(prefix + " SEO metadata, heading, product copy, alt text or structured data check failed: " + JSON.stringify(data));
+  }
+  const robots = await page.request.get("http://127.0.0.1:4173/robots.txt");
+  const sitemap = await page.request.get("http://127.0.0.1:4173/sitemap.xml");
+  const robotsText = await robots.text();
+  const sitemapText = await sitemap.text();
+  results[prefix + "RobotsSitemap"] = {
+    robotsStatus: robots.status(),
+    sitemapStatus: sitemap.status(),
+    sitemapDirectiveCorrect: robotsText.includes("https://ta3liii9a.netlify.app/sitemap.xml"),
+    sitemapCanonicalCorrect: sitemapText.includes("https://ta3liii9a.netlify.app/")
+  };
+  if (!robots.ok() || !sitemap.ok() || !results[prefix + "RobotsSitemap"].sitemapDirectiveCorrect || !results[prefix + "RobotsSitemap"].sitemapCanonicalCorrect) {
+    throw new Error(prefix + " robots.txt or sitemap.xml does not resolve to the canonical Netlify origin.");
+  }
+}
+
 try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   desktop.on("pageerror", error => errors.push("desktop pageerror: " + error.message));
@@ -83,7 +159,8 @@ try {
     await route.fulfill({ status:200, contentType:"text/html", body:"<title>Mock WhatsApp hand-off</title>" });
   });
   await desktop.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
-  await desktop.evaluate(() => document.fonts.ready);\n  await runSeoChecks(desktop, "desktop");
+  await desktop.evaluate(() => document.fonts.ready);
+  await runSeoChecks(desktop, "desktop");
   await desktop.locator("#gallery").scrollIntoViewIfNeeded();
   await loadGalleryImages(desktop, "desktop");
   await desktop.locator("#story").scrollIntoViewIfNeeded();
@@ -173,7 +250,8 @@ try {
   mobile.on("pageerror", error => errors.push("mobile pageerror: " + error.message));
   mobile.on("console", message => { if (message.type() === "error") errors.push("mobile console: " + message.text()); });
   await mobile.goto("http://127.0.0.1:4173/", { waitUntil:"domcontentloaded" });
-  await mobile.evaluate(() => document.fonts.ready);\n  await runSeoChecks(mobile, "mobile");
+  await mobile.evaluate(() => document.fonts.ready);
+  await runSeoChecks(mobile, "mobile");
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
   await loadGalleryImages(mobile, "mobile");
   results.mobileProducts = await mobile.locator(".art-card").count();
