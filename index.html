@@ -373,6 +373,10 @@ a{color:inherit}button{font:inherit}
 .frame-shell{position:absolute;inset:0;padding:clamp(8px,1vw,13px);background:linear-gradient(135deg,#f0dfb5 0%,#8c6b39 12%,#d8bd85 25%,#594326 45%,#d5b77a 66%,#7b5b30 83%,#e6d1a4 100%);box-shadow:inset 0 0 0 1px rgba(255,244,213,.8),inset 0 0 0 4px rgba(63,43,17,.85),0 0 0 1px #6d522c;transform:translateZ(14px)}
 .frame-mat{height:100%;width:100%;padding:clamp(8px,1vw,13px);background:linear-gradient(145deg,#16140f,#292216 50%,#0e0d0a);box-shadow:inset 0 0 0 1px rgba(255,239,205,.15),0 0 0 1px rgba(0,0,0,.8)}
 .frame-mat picture,.art-mat picture{display:block;width:100%;height:100%}.frame-mat img,.art-mat img{width:100%;height:100%;display:block;object-fit:cover;background:#171613;box-shadow:0 0 0 1px rgba(0,0,0,.8)}
+/* NO. 06 / MUSIC — preserve the complete original 2:3 artwork without changing other cards. */
+.art-card[data-id="7"] .art-frame{aspect-ratio:2 / 3}
+.art-card[data-id="7"] .art-mat{padding:0;background:transparent;box-shadow:none}
+.art-card[data-id="7"] .art-mat img{object-fit:contain;background:transparent;box-shadow:none}
 .frame-glass{position:absolute;inset:14px;background:linear-gradient(125deg,rgba(255,255,255,.19),transparent 25%,transparent 72%,rgba(255,255,255,.04));pointer-events:none;mix-blend-mode:screen}
 .frame-side{position:absolute;inset:0;background:linear-gradient(90deg,#3b2c18,#c8a66a 5%,#6d5129 9%,#15120d 14%);transform:translateZ(-15px) rotateY(90deg);transform-origin:left; width:30px}
 .frame-shadow{position:absolute;inset:7% -8% -8% 8%;background:rgba(0,0,0,.55);filter:blur(23px);transform:translateZ(-30px)}
