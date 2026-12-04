@@ -216,12 +216,12 @@ try {
       results.heroFrameImage.imageToMatWidthRatio > 1.005 ||
       results.heroFrameImage.imageToMatHeightRatio < 0.995 ||
       results.heroFrameImage.imageToMatHeightRatio > 1.005 ||
-      results.heroFrameImage.objectFit !== "cover" ||
+      results.heroFrameImage.objectFit !== "contain" ||
       results.heroFrameImage.transform !== "none" ||
       results.heroFrameImage.matPadding !== "0px" ||
       results.heroFrameImage.matBackground !== "rgba(0, 0, 0, 0)" ||
       results.heroFrameImage.matBoxShadow !== "none" ||
-      Math.abs(results.heroFrameImage.imageAspectRatio - results.heroFrameImage.matAspectRatio) > 0.012 ||
+      Math.abs(results.heroFrameImage.imageAspectRatio - results.heroFrameImage.matAspectRatio) > 0.0015 ||
       !results.heroFrameImage.leftPosterSrc.includes("anime_toji") ||
       !results.heroFrameImage.rightPosterSrc.includes("maldini")) {
     throw new Error("Hero poster sizing/source isolation check failed: " + JSON.stringify(results.heroFrameImage));
