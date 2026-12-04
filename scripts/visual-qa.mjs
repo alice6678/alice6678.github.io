@@ -69,9 +69,11 @@ try {
   }
   const artFrame = desktop.locator(".art-card").first().locator(".art-frame");
   results.desktopTiltResponds = false;
-  results.allFourFramesRespond = true;
+  results.allGalleryFramesRespond = true;
   for (let i = 0; i < 14; i++) {
     const frame = desktop.locator(".art-card .art-frame").nth(i);
+    await frame.scrollIntoViewIfNeeded();
+    await desktop.waitForTimeout(80);
     const rect = await frame.boundingBox();
     await desktop.mouse.move(rect.x + rect.width * .34, rect.y + rect.height * .5);
     await desktop.mouse.down();
