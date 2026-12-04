@@ -1,0 +1,40 @@
+name: Custom Studio — Live Cloudinary QA
+on:
+  push:
+    branches:
+      - audit/ta3liii9a-professional-refresh
+    paths:
+      - 'index.html'
+      - 'scripts/custom-upload-live-qa.mjs'
+      - '.github/workflows/custom-upload-live-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: custom-upload-live-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  live-cloudinary-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Run real Cloudinary uploads (no mocks)
+        run: node scripts/custom-upload-live-qa.mjs
+      - name: Upload live test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: custom-studio-live-cloudinary-qa
+          path: artifacts/custom-upload-live-qa.json
+          if-no-files-found: ignore
+          retention-days: 14
