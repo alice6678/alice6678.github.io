@@ -498,6 +498,7 @@ function ta3Track(eventName, params) {
   window.dataLayer.push(eventPayload);
   window.dispatchEvent(new CustomEvent("ta3liii9a:analytics", { detail: eventPayload }));
 }
+ta3Track("page_view", { page_location: window.location.href, page_title: document.title });
 document.addEventListener("click", function(event) {
   var productButton = event.target.closest(".art-open, .art-hit");
   if (productButton) {
