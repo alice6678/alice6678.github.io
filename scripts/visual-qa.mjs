@@ -183,14 +183,28 @@ try {
     const style = image ? getComputedStyle(image) : null;
     const left = document.querySelector(".side-frame:not(.right) img")?.getAttribute("src") || "";
     const right = document.querySelector(".side-frame.right img")?.getAttribute("src") || "";
+    const matStyle = mat ? getComputedStyle(mat) : null;
+    const shell = image?.closest(".frame-shell");
+    const shellStyle = shell ? getComputedStyle(shell) : null;
+    const frame = image?.closest(".hero-frame");
+    const frameRect = frame?.getBoundingClientRect();
+    const imageRect = image?.getBoundingClientRect();
     return {
       src: image?.getAttribute("src") || "",
       alt: image?.getAttribute("alt") || "",
       naturalWidth: image?.naturalWidth || 0,
       naturalHeight: image?.naturalHeight || 0,
-      imageToMatWidthRatio: image && mat ? Number((image.getBoundingClientRect().width / mat.clientWidth).toFixed(3)) : 0,
+      imageToMatWidthRatio: image && mat ? Number((imageRect.width / mat.clientWidth).toFixed(3)) : 0,
+      imageToMatHeightRatio: image && mat ? Number((imageRect.height / mat.clientHeight).toFixed(3)) : 0,
+      imageAspectRatio: image?.naturalHeight ? Number((image.naturalWidth / image.naturalHeight).toFixed(4)) : 0,
+      matAspectRatio: mat?.clientHeight ? Number((mat.clientWidth / mat.clientHeight).toFixed(4)) : 0,
+      frameAspectRatio: frameRect?.height ? Number((frameRect.width / frameRect.height).toFixed(4)) : 0,
       objectFit: style?.objectFit || "",
       transform: style?.transform || "",
+      matPadding: matStyle?.padding || "",
+      matBackground: matStyle?.backgroundColor || "",
+      matBoxShadow: matStyle?.boxShadow || "",
+      shellPadding: shellStyle?.padding || "",
       leftPosterSrc: left,
       rightPosterSrc: right
     };
@@ -198,10 +212,16 @@ try {
   if (!results.heroFrameImage.src.includes("07_Blooming_Mind_Surreal_Portrait.jpg") ||
       !results.heroFrameImage.alt.includes("Blooming Mind") ||
       results.heroFrameImage.naturalWidth < 1 ||
-      results.heroFrameImage.imageToMatWidthRatio < 0.81 ||
-      results.heroFrameImage.imageToMatWidthRatio > 0.85 ||
-      results.heroFrameImage.objectFit !== "contain" ||
+      results.heroFrameImage.imageToMatWidthRatio < 0.995 ||
+      results.heroFrameImage.imageToMatWidthRatio > 1.005 ||
+      results.heroFrameImage.imageToMatHeightRatio < 0.995 ||
+      results.heroFrameImage.imageToMatHeightRatio > 1.005 ||
+      results.heroFrameImage.objectFit !== "cover" ||
       results.heroFrameImage.transform !== "none" ||
+      results.heroFrameImage.matPadding !== "0px" ||
+      results.heroFrameImage.matBackground !== "rgba(0, 0, 0, 0)" ||
+      results.heroFrameImage.matBoxShadow !== "none" ||
+      Math.abs(results.heroFrameImage.imageAspectRatio - results.heroFrameImage.matAspectRatio) > 0.012 ||
       !results.heroFrameImage.leftPosterSrc.includes("anime_toji") ||
       !results.heroFrameImage.rightPosterSrc.includes("maldini")) {
     throw new Error("Hero poster sizing/source isolation check failed: " + JSON.stringify(results.heroFrameImage));
@@ -279,6 +299,8 @@ try {
   await desktop.evaluate(() => window.scrollTo(0, 0));
   await desktop.waitForTimeout(350);
   await desktop.screenshot({ path:"artifacts/preview/desktop-hero.png" });
+  const desktopHeroRect = await desktop.locator("#heroStage").boundingBox();
+  if (desktopHeroRect) await desktop.screenshot({ path:"artifacts/preview/desktop-hero-detail.png", clip:desktopHeroRect });
   await desktop.locator("#gallery").scrollIntoViewIfNeeded();
   await desktop.waitForTimeout(450);
   await desktop.screenshot({ path:"artifacts/preview/desktop-gallery.png" });
@@ -405,6 +427,8 @@ try {
   await mobile.evaluate(() => window.scrollTo(0,0));
   await mobile.waitForTimeout(300);
   await mobile.screenshot({ path:"artifacts/preview/mobile-hero.png" });
+  const mobileHeroRect = await mobile.locator("#heroStage").boundingBox();
+  if (mobileHeroRect) await mobile.screenshot({ path:"artifacts/preview/mobile-hero-detail.png", clip:mobileHeroRect });
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(450);
   await mobile.screenshot({ path:"artifacts/preview/mobile-gallery.png" });
