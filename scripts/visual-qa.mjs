@@ -258,6 +258,59 @@ try {
   if (!results.mockCloudinaryUploadPassed || !results.customWhatsAppDataPassed) throw new Error("Custom poster upload/WhatsApp hand-off QA failed.");
 
 
+  // Verify a failed upload can be retried without re-entering fields or reprocessing the image.
+  const retryPage = await browser.newPage({ viewport:{width:1280,height:800} });
+  retryPage.on("pageerror", error => errors.push("retry pageerror: " + error.message));
+  const retryEvents = [];
+  let retryAttempts = 0;
+  let retryWhatsAppMessage = "";
+  await retryPage.exposeFunction("__retryEvent", event => retryEvents.push(event));
+  await retryPage.addInitScript(() => window.addEventListener("ta3liii9a:analytics", event => window.__retryEvent?.(event.detail)));
+  await retryPage.route("https://api.cloudinary.com/v1_1/lnp5bkml/image/upload", async route => {
+    retryAttempts++;
+    if (retryAttempts === 1) {
+      await route.fulfill({ status:503, contentType:"application/json", body:JSON.stringify({error:{message:"Temporary QA failure"}}) });
+    } else {
+      await route.fulfill({ status:200, contentType:"application/json", body:JSON.stringify({secure_url:"https://res.cloudinary.com/lnp5bkml/image/upload/v1/qa/retry-poster.jpg"}) });
+    }
+  });
+  await retryPage.route("https://wa.me/**", async route => {
+    retryWhatsAppMessage = new URL(route.request().url()).searchParams.get("text") || "";
+    await route.fulfill({status:200,contentType:"text/html",body:"<title>Retry QA WhatsApp hand-off</title>"});
+  });
+  await retryPage.goto("http://127.0.0.1:4173/", { waitUntil:"domcontentloaded" });
+  await retryPage.locator("#customImage").setInputFiles("Ta3liii9a_Posters/01_Crimson_Porsche_911_Studio.jpg");
+  await retryPage.locator("#customName").fill("Retry QA Customer");
+  await retryPage.locator("#customCity").fill("Fes");
+  await retryPage.locator("#customPhone").fill("+212 600 123 456");
+  await retryPage.locator("#customSize").selectOption({label:"A3 — 29.7 × 42 cm"});
+  await retryPage.locator("#customNotes").fill("Keep these details on retry");
+  const firstRetryResponse = retryPage.waitForResponse(response => response.url().includes("api.cloudinary.com/v1_1/lnp5bkml/image/upload") && response.status()===503);
+  await retryPage.locator("#customSubmit").click();
+  await firstRetryResponse;
+  await retryPage.waitForFunction(() => document.getElementById("customOrderStatus")?.dataset.state === "error");
+  results.retryKeepsImage = await retryPage.locator("#customImage").evaluate(el => !!el.files?.length);
+  results.retryKeepsFormData = await retryPage.locator("#customName").inputValue() === "Retry QA Customer" &&
+    await retryPage.locator("#customCity").inputValue() === "Fes" &&
+    await retryPage.locator("#customPhone").inputValue() === "+212 600 123 456" &&
+    await retryPage.locator("#customNotes").inputValue() === "Keep these details on retry";
+  results.retryButtonEnabled = await retryPage.locator("#customSubmit").isEnabled();
+  results.retryPreparedImageCached = retryEvents.filter(event => event.event === "custom_image_prepared").length === 1;
+  const secondRetryResponse = retryPage.waitForResponse(response => response.url().includes("api.cloudinary.com/v1_1/lnp5bkml/image/upload") && response.status()===200);
+  await retryPage.locator("#customSubmit").click();
+  await secondRetryResponse;
+  await retryPage.waitForURL(url => url.hostname === "wa.me", {timeout:10000});
+  results.retryAttemptCount = retryAttempts;
+  results.retryWhatsAppDataPassed = ["Retry QA Customer","Fes","+212 600 123 456","Keep these details on retry","https://res.cloudinary.com/lnp5bkml/image/upload/"].every(part => retryWhatsAppMessage.includes(part));
+  if (!results.retryKeepsImage || !results.retryKeepsFormData || !results.retryButtonEnabled ||
+      !results.retryPreparedImageCached || retryAttempts !== 2 || !results.retryWhatsAppDataPassed) {
+    throw new Error("Custom upload retry flow failed: " + JSON.stringify({
+      image:results.retryKeepsImage,form:results.retryKeepsFormData,button:results.retryButtonEnabled,
+      cached:results.retryPreparedImageCached,attempts:retryAttempts,whatsapp:results.retryWhatsAppDataPassed
+    }));
+  }
+  await retryPage.close();
+
   const mobile = await browser.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true });
   mobile.on("pageerror", error => errors.push("mobile pageerror: " + error.message));
   mobile.on("console", message => { if (message.type() === "error") errors.push("mobile console: " + message.text()); });
