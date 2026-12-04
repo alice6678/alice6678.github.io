@@ -1,4 +1,4 @@
-name: Visual QA — Ta3liii9a gallery
+name: Visual QA — Ta3liii9a gallery and Custom Studio retry
 on:
   push:
     branches:
