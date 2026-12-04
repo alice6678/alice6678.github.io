@@ -67,6 +67,7 @@ The phrase “de haute qualité” is not used as a product claim because print 
 
 ### Events instrumented in the site
 
+- `page_view`: page load with page location and title; it is queued for a connected tag manager/analytics property.
 - `view_item`: product card opened/clicked.
 - `whatsapp_click`: click to WhatsApp; a contact intent, not a sale.
 - `custom_form_start`: first focus inside the Custom Studio form.
