@@ -229,6 +229,65 @@ a{color:inherit}button{font:inherit}
 }
 @media(prefers-reduced-motion:reduce){.art-card.is-in-focus .art-frame{box-shadow:inherit}}
 
+
+/* Custom poster request — scoped to #contact only */
+#contact.custom-order{background:radial-gradient(ellipse at 12% 12%,rgba(199,166,106,.085),transparent 38%),linear-gradient(135deg,#11110f,#0b0b09 72%);border-top:1px solid rgba(199,166,106,.12);}
+#contact .custom-order__header{max-width:1120px;margin:0 auto 48px;display:grid;grid-template-columns:1fr .78fr;gap:7vw;align-items:end}
+#contact .custom-order__header h2{font:500 clamp(43px,6vw,76px)/1.02 var(--serif);letter-spacing:-.055em;margin:14px 0 0;color:var(--paper);direction:ltr;text-align:left}
+#contact .custom-order__header h2 em{color:var(--gold-hi);font-weight:500}
+#contact .custom-order__header p{max-width:420px;margin:0;color:#aaa292;font:300 15px/1.9 var(--sans)}
+#contact .custom-order__layout{max-width:1120px;margin:auto;display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(28px,5vw,68px);align-items:start}
+#contact .custom-order__field-label{display:block;margin-bottom:13px;color:var(--gold-hi);font:10px "DM Sans",sans-serif;letter-spacing:.18em}
+#contact .custom-order__field-label span{color:#827969}
+#contact .custom-order__upload{min-height:255px;padding:28px 20px;border:1px dashed rgba(199,166,106,.42);background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(199,166,106,.025));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;cursor:pointer;transition:border-color .25s,background .25s}
+#contact .custom-order__upload:hover,#contact .custom-order__upload:focus-within{border-color:var(--gold-hi);background:rgba(199,166,106,.055)}
+#contact .custom-order__upload-icon{width:43px;height:43px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold-hi);font:300 26px/1 var(--sans);margin-bottom:5px}
+#contact .custom-order__upload strong{color:#e9e1d2;font:500 17px var(--sans)}
+#contact .custom-order__upload>span:not(.custom-order__upload-icon){color:#aaa292;font-size:13px}
+#contact .custom-order__upload small{margin-top:9px;color:#817969;font:10px "DM Sans",sans-serif;letter-spacing:.08em}
+#contact .custom-order__file{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#contact .custom-order__file:focus-visible+#customUploadArea{outline:2px solid var(--gold-hi);outline-offset:4px}
+#contact .custom-order__preview{margin-top:14px;padding:10px;border:1px solid var(--line);background:#0a0a09}
+#contact .custom-order__preview[hidden]{display:none}
+#contact .custom-order__preview img{display:block;width:100%;max-height:330px;object-fit:contain;background:#080807}
+#contact .custom-order__preview-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px 0;color:#a79d8c;font:11px "DM Sans",sans-serif}
+#contact .custom-order__preview-meta span{overflow-wrap:anywhere}
+#contact .custom-order__preview-meta button{border:0;background:none;color:var(--gold-hi);font:11px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#contact .custom-order__upload-note{margin:13px 0 0;color:#827969;font-size:12px;line-height:1.8}
+#contact .custom-order__form{padding:25px clamp(18px,3vw,34px);border:1px solid rgba(199,166,106,.18);background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008));}
+#contact .custom-order__form-heading{display:flex;justify-content:space-between;gap:12px;padding-bottom:17px;margin-bottom:22px;border-bottom:1px solid var(--line);color:var(--gold-hi);font:10px "DM Sans",sans-serif;letter-spacing:.12em}
+#contact .custom-order__form-heading span+span{color:#7e7669;font-size:8px;text-align:right}
+#contact .custom-order__fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+#contact .custom-order__field{display:grid;gap:8px;min-width:0;color:#e5ddce;font:500 13px var(--sans)}
+#contact .custom-order__field--wide{grid-column:1/-1}
+#contact .custom-order__field small{margin-left:7px;color:#8f8574;font:9px "DM Sans",sans-serif;letter-spacing:.1em}
+#contact .custom-order__field input,#contact .custom-order__field select,#contact .custom-order__field textarea{width:100%;min-width:0;border:1px solid rgba(217,190,140,.18);border-radius:0;background:#0b0b09;color:var(--paper);padding:12px 13px;font:400 13px var(--sans);outline:none;transition:border-color .2s,background .2s}
+#contact .custom-order__field input,#contact .custom-order__field select{min-height:47px}
+#contact .custom-order__field textarea{resize:vertical;min-height:92px;line-height:1.7}
+#contact .custom-order__field input::placeholder,#contact .custom-order__field textarea::placeholder{color:#70695e}
+#contact .custom-order__field input:focus,#contact .custom-order__field select:focus,#contact .custom-order__field textarea:focus{border-color:rgba(229,208,160,.75);background:#10100d}
+#contact .custom-order__field select:invalid{color:#827969}
+#contact .custom-order__submit{width:100%;margin-top:23px;padding:15px 18px;border:1px solid var(--gold-hi);background:var(--gold-hi);color:#17130c;display:flex;justify-content:space-between;align-items:center;font:700 13px var(--sans);cursor:pointer;transition:background .25s,transform .25s}
+#contact .custom-order__submit:hover:not(:disabled){background:#f0dfb8;transform:translateY(-2px)}
+#contact .custom-order__submit:disabled{opacity:.62;cursor:wait}
+#contact .custom-order__submit span+span{font:20px "DM Sans",sans-serif}
+#contact .custom-order__status{margin:13px 0 0;color:#8f8778;font-size:11px;line-height:1.8}
+#contact .custom-order__status strong{color:var(--gold-hi);font-weight:600}
+#contact .custom-order__status[data-state="error"]{color:#e5a49a}
+#contact .custom-order__status[data-state="success"]{color:#c9bd9e}
+@media(max-width:720px){
+ #contact .custom-order__header{grid-template-columns:1fr;gap:17px;margin-bottom:32px}
+ #contact .custom-order__header h2{font-size:clamp(43px,13vw,60px)}
+ #contact .custom-order__header p{font-size:14px;max-width:440px}
+ #contact .custom-order__layout{grid-template-columns:1fr;gap:27px}
+ #contact .custom-order__upload{min-height:210px}
+ #contact .custom-order__form{padding:20px 15px}
+ #contact .custom-order__fields{gap:15px 10px}
+ #contact .custom-order__field input,#contact .custom-order__field select,#contact .custom-order__field textarea{font-size:16px}
+ #contact .custom-order__form-heading{font-size:9px}
+}
+@media(max-width:390px){#contact .custom-order__fields{grid-template-columns:1fr}#contact .custom-order__field--wide{grid-column:auto}#contact .custom-order__form-heading span+span{max-width:125px}}
+
 </style>
 </head>
 <body>
@@ -339,14 +398,49 @@ a{color:inherit}button{font:inherit}
  <div class="interlude-art reveal"><div class="mini-frame" data-tilt><picture><source type="image/webp" srcset="/mpsy.webp"><img src="/mpsy.png" alt="The Morphine Show artwork detail" loading="lazy" decoding="async"></picture></div></div>
  <div class="interlude-copy reveal"><span class="kicker">A SMALL GALLERY, A PERSONAL STATEMENT</span><blockquote>«اجعل مساحتك تشبهك.»</blockquote><div class="price-line"><b>70</b> DH <span>·</span> لكل بوستر</div></div>
 </section>
-<section class="section contact" id="contact">
- <div class="contact-inner">
-  <div class="contact-copy reveal"><span class="kicker">TAKE A PIECE HOME</span><h2>وجدت العمل<br><em>الذي يشبهك؟</em></h2><p>طلبك يبدأ برسالة واحدة.</p><div class="contact-foot">Ta3liii9a · Art for your space</div></div>
-  <div class="contact-list reveal">
-   <a class="contact-link" href="https://wa.me/212658836033?text=مرحبا،%20أريد%20الاستفسار%20عن%20بوسترات%20Ta3liii9a" target="_blank" rel="noopener noreferrer"><span><small>WHATSAPP</small><strong>+212 658 836 033</strong></span><i>↗</i></a>
-   <a class="contact-link" href="https://instagram.com/7ess_n1" target="_blank" rel="noopener noreferrer"><span><small>INSTAGRAM</small><strong>@7ess_n1</strong></span><i>↗</i></a>
-   <a class="contact-link" href="mailto:hassan.hafidi2005@gmail.com"><span><small>EMAIL</small><strong>hassan.hafidi2005@gmail.com</strong></span><i>↗</i></a>
+<section class="section contact custom-order" id="contact" aria-labelledby="custom-order-title" dir="ltr">
+ <div class="custom-order__header reveal">
+  <div><span class="kicker">YOUR IDEA · OUR CANVAS</span><h2 id="custom-order-title">MAKE IT <em>YOURS.</em></h2></div>
+  <p>Have a design in mind? Upload your image and let us turn it into a poster made just for you.</p>
+ </div>
+ <div class="custom-order__layout">
+  <div class="custom-order__upload-column">
+   <label class="custom-order__field-label" for="customImage">YOUR ARTWORK <span>· REQUIRED</span></label>
+   <label class="custom-order__upload" for="customImage" id="customUploadArea">
+    <span class="custom-order__upload-icon" aria-hidden="true">＋</span>
+    <strong>Choose an image</strong>
+    <span>From your phone or computer</span>
+    <small>JPG, PNG or WEBP · Up to 12 MB</small>
+   </label>
+   <input class="custom-order__file" id="customImage" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+   <div class="custom-order__preview" id="customPreview" hidden>
+    <img id="customPreviewImage" alt="Preview of your selected custom poster image">
+    <div class="custom-order__preview-meta"><span id="customFileName"></span><button type="button" id="customRemoveImage">Remove image</button></div>
+   </div>
+   <p class="custom-order__upload-note">Use a clear, high-resolution image for the best print result.</p>
   </div>
+  <form class="custom-order__form" id="customPosterForm" novalidate>
+   <div class="custom-order__form-heading"><span>01 — THE DETAILS</span><span>ALL FIELDS REQUIRED UNLESS MARKED OPTIONAL</span></div>
+   <div class="custom-order__fields">
+    <label class="custom-order__field"><span>Full Name</span><input id="customName" name="name" type="text" autocomplete="name" placeholder="Your full name" maxlength="90" required></label>
+    <label class="custom-order__field"><span>City</span><input id="customCity" name="city" type="text" autocomplete="address-level2" placeholder="Your city" maxlength="70" required></label>
+    <label class="custom-order__field custom-order__field--wide"><span>Phone / WhatsApp</span><input id="customPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+().\\s-]{8,22}" placeholder="+212 ..." maxlength="22" required></label>
+    <label class="custom-order__field custom-order__field--wide"><span>Poster Size</span>
+     <select id="customSize" name="size" required>
+      <option value="" selected disabled>Select your preferred size</option>
+      <option value="A4 — 21 × 29.7 cm">A4 — 21 × 29.7 cm</option>
+      <option value="A3 — 29.7 × 42 cm">A3 — 29.7 × 42 cm</option>
+      <option value="A2 — 42 × 59.4 cm">A2 — 42 × 59.4 cm</option>
+      <option value="30 × 40 cm">30 × 40 cm</option>
+      <option value="40 × 60 cm">40 × 60 cm</option>
+      <option value="50 × 70 cm">50 × 70 cm</option>
+     </select>
+    </label>
+    <label class="custom-order__field custom-order__field--wide"><span>Additional Notes <small>OPTIONAL</small></span><textarea id="customNotes" name="notes" rows="3" maxlength="600" placeholder="Tell us about your idea, colors or any details..."></textarea></label>
+   </div>
+   <button class="custom-order__submit" id="customSubmit" type="submit"><span>Submit Request</span><span aria-hidden="true">↗</span></button>
+   <p class="custom-order__status" id="customOrderStatus" role="status" aria-live="polite">After the image uploads, WhatsApp will open with your details. Press <strong>Send</strong> there to complete your request.</p>
+  </form>
  </div>
 </section>
 </main>
@@ -494,6 +588,50 @@ a{color:inherit}button{font:inherit}
  }
  // Avoid accidental browser drag-image ghosting.
  document.querySelectorAll(".art-mat img,.frame-mat img").forEach(function(img){img.draggable=false;});
+
+ // Custom poster request: unsigned Cloudinary upload, then WhatsApp hand-off.
+ window.TA3LII9A_CLOUDINARY = window.TA3LII9A_CLOUDINARY || { cloudName: "", uploadPreset: "" };
+ var customForm=document.getElementById("customPosterForm");
+ if(customForm){
+  var customFile=document.getElementById("customImage");
+  var customPreview=document.getElementById("customPreview");
+  var customPreviewImage=document.getElementById("customPreviewImage");
+  var customFileName=document.getElementById("customFileName");
+  var customStatus=document.getElementById("customOrderStatus");
+  var customSubmit=document.getElementById("customSubmit");
+  var previewUrl=null;
+  function customMessage(message,state){customStatus.textContent=message;customStatus.dataset.state=state||"";}
+  function clearCustomImage(){customFile.value="";customPreview.hidden=true;customPreviewImage.removeAttribute("src");customFileName.textContent="";if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}}
+  customFile.addEventListener("change",function(){
+   var file=customFile.files&&customFile.files[0];
+   if(!file){clearCustomImage();return;}
+   if(!/^image\\/(jpeg|png|webp)$/.test(file.type)){clearCustomImage();customMessage("Please choose a JPG, PNG or WEBP image.","error");return;}
+   if(file.size>12*1024*1024){clearCustomImage();customMessage("This image is larger than 12 MB. Please choose a smaller file.","error");return;}
+   if(previewUrl)URL.revokeObjectURL(previewUrl);
+   previewUrl=URL.createObjectURL(file);customPreviewImage.src=previewUrl;customFileName.textContent=file.name;customPreview.hidden=false;
+   customMessage("Image selected. Complete your details below.","");
+  });
+  document.getElementById("customRemoveImage").addEventListener("click",clearCustomImage);
+  customForm.addEventListener("submit",async function(event){
+   event.preventDefault();
+   if(!customForm.reportValidity())return;
+   var file=customFile.files&&customFile.files[0];
+   if(!file){customMessage("Please upload your image before submitting.","error");customFile.focus();return;}
+   var cloud=window.TA3LII9A_CLOUDINARY||{};
+   if(!cloud.cloudName||!cloud.uploadPreset){customMessage("Custom image upload is not connected yet. Please contact Ta3liii9a on WhatsApp while setup is completed.","error");return;}
+   var data=new FormData();data.append("file",file);data.append("upload_preset",cloud.uploadPreset);data.append("folder","ta3liii9a/custom-posters");
+   customSubmit.disabled=true;customSubmit.querySelector("span").textContent="Uploading image…";customMessage("Uploading your image securely. Please keep this page open.","");
+   try{
+    var response=await fetch("https://api.cloudinary.com/v1_1/"+encodeURIComponent(cloud.cloudName)+"/image/upload",{method:"POST",body:data});
+    var result=await response.json();
+    if(!response.ok||!result.secure_url)throw new Error(result.error&&result.error.message?result.error.message:"Image upload failed. Please try again.");
+    var values={name:document.getElementById("customName").value.trim(),city:document.getElementById("customCity").value.trim(),phone:document.getElementById("customPhone").value.trim(),size:document.getElementById("customSize").value,notes:document.getElementById("customNotes").value.trim()};
+    var message=["Hello Ta3liii9a, I would like to order a custom poster.","Full Name: "+values.name,"City: "+values.city,"Phone / WhatsApp: "+values.phone,"Poster Size: "+values.size,"Additional Notes: "+(values.notes||"None"),"Uploaded Image: "+result.secure_url,"","Please note: I will press Send in WhatsApp to complete this request."].join("\\n");
+    customMessage("Image uploaded. WhatsApp is opening — press Send there to complete your request. Your request has not been sent yet.","success");
+    window.location.assign("https://wa.me/212658836033?text="+encodeURIComponent(message));
+   }catch(error){customMessage(error.message||"Something went wrong while uploading. Please try again.","error");customSubmit.disabled=false;customSubmit.querySelector("span").textContent="Submit Request";}
+  });
+ }
 })();
 </script>
 </body>
