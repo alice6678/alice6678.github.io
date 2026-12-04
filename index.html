@@ -741,7 +741,7 @@ a{color:inherit}button{font:inherit}
     if(error&&error.name==="AbortError")customMessage("The upload took too long. Check your connection and try again.","error");
     else if(error instanceof TypeError)customMessage("Could not connect to Cloudinary. Check your internet connection and try again.","error");
     else customMessage((error&&error.message)||"Something went wrong while uploading. Please try again.","error");
-    customSubmit.disabled=false;customSubmit.querySelector("span").textContent="Submit Request";
+    customSubmit.disabled=false;customSubmit.querySelector("span").textContent="Continue to WhatsApp";
    }finally{clearTimeout(timeout);}
   });
  }
