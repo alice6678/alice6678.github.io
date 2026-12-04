@@ -33,7 +33,7 @@ try {
     results.mockCloudinaryRequest = body.includes("qa-preset") && body.includes("custom-art.png");
     await route.fulfill({ status:200, contentType:"application/json", body:JSON.stringify({ secure_url:"https://res.cloudinary.com/qa-cloud/image/upload/v1/custom-poster.png" }) });
   });
-  await desktop.route("https://wa.me/212658836033?**", async route => {
+  await desktop.route("https://wa.me/**", async route => {
     const url = new URL(route.request().url());
     results.customWhatsAppMessage = url.searchParams.get("text") || "";
     await route.fulfill({ status:200, contentType:"text/html", body:"<title>Mock WhatsApp hand-off</title>" });
@@ -104,8 +104,6 @@ try {
   await desktop.locator("#contact").scrollIntoViewIfNeeded();
   await desktop.waitForTimeout(350);
   await desktop.screenshot({ path:"artifacts/preview/desktop-custom-order.png" });
-  await desktop.locator("#contact").scrollIntoViewIfNeeded();
-  await desktop.waitForTimeout(350);
   results.customSectionHeading = await desktop.locator("#custom-order-title").innerText();
   results.customPosterSizeOptions = await desktop.locator("#customSize option").count();
   if (!results.customSectionHeading.includes("MAKE IT") || results.customPosterSizeOptions !== 7) throw new Error("Custom poster section heading or size options are missing.");
@@ -156,8 +154,6 @@ try {
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(450);
   await mobile.screenshot({ path:"artifacts/preview/mobile-gallery.png" });
-  await mobile.locator("#contact").scrollIntoViewIfNeeded();
-  await mobile.waitForTimeout(350);
   await mobile.locator("#contact").scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(350);
   results.mobileCustomFormVisible = await mobile.locator("#customPosterForm").isVisible();
