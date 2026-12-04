@@ -685,6 +685,28 @@ a{color:inherit}button{font:inherit}
 #story .custom-upload-progress__track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#a9844d,#ead6a8);transition:width .12s linear}
 #story .custom-upload-progress__meta{color:#887e6c;font:10px "DM Sans",sans-serif}
 #story .custom-upload-progress__meta span{overflow-wrap:anywhere}
+
+/* Artwork-specific framing corrections — preserve source files and 3D interactions. */
+/* Legacy framed mockups (IDs 2–5) include a white canvas outside the photographed black frame.
+   Crop only that outer canvas so the black frame integrates with the gallery's gold/black frame. */
+.art-card[data-id="2"] .art-mat picture,
+.art-card[data-id="3"] .art-mat picture,
+.art-card[data-id="4"] .art-mat picture,
+.art-card[data-id="5"] .art-mat picture,
+.hero-frame .frame-mat picture,
+.side-frame .frame-mat picture{overflow:hidden}
+.art-card[data-id="2"] .art-mat img,
+.art-card[data-id="3"] .art-mat img,
+.art-card[data-id="4"] .art-mat img,
+.art-card[data-id="5"] .art-mat img,
+.hero-frame .frame-mat img,
+.side-frame .frame-mat img{transform:scale(1.075);transform-origin:center}
+/* DUCKWORTH is 2400×3212: show the complete artwork and all typography without cropping. */
+.art-card[data-id="8"] .art-mat{padding:0;overflow:hidden}
+.art-card[data-id="8"] .art-mat img{object-fit:contain;object-position:center;transform:none;background:#15130e}
+.dialog-art .art-frame.is-duckworth .art-mat{padding:0;overflow:hidden}
+.dialog-art .art-frame.is-duckworth .art-mat img{object-fit:contain;object-position:center;transform:none;background:#15130e}
+
 </style>
 </head>
 <body>
@@ -959,7 +981,7 @@ document.addEventListener("submit", function(event) {
  function openProduct(id){
   var p=products.find(function(item){return item.id===Number(id);});if(!p)return;
   if(/\.jpg$/i.test(p.image)){dialogImage.onerror=null;dialogImage.src="/"+p.image;}else{dialogImage.onerror=function(){dialogImage.onerror=null;dialogImage.src="/"+p.image;};dialogImage.src="/"+p.image.replace(".png",".webp");}dialogImage.alt="بوستر "+p.name;
-  dialogImage.closest(".art-frame").style.aspectRatio=p.ratio||"3 / 4";
+  var dialogFrame=dialogImage.closest(".art-frame");dialogFrame.style.aspectRatio=p.ratio||"3 / 4";dialogFrame.classList.toggle("is-duckworth",p.id===8);
   document.getElementById("dialogTitle").textContent=p.name;
   document.getElementById("dialogDescription").textContent=p.desc;
   document.getElementById("dialogKicker").textContent="ARTWORK "+p.no+" / "+p.label.toUpperCase();
