@@ -1,5 +1,12 @@
 name: Visual QA — Ta3liii9a gallery
 on:
+  push:
+    branches:
+      - audit/ta3liii9a-professional-refresh
+    paths:
+      - 'index.html'
+      - 'scripts/visual-qa.mjs'
+      - '.github/workflows/visual-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +20,7 @@ jobs:
       - name: Check out source branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:

@@ -1,9 +1,10 @@
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { chromium } from "playwright";
 
 const root = process.cwd();
+await mkdir("artifacts/preview", { recursive: true });
 const mime = { ".html":"text/html; charset=utf-8", ".png":"image/png", ".webp":"image/webp", ".svg":"image/svg+xml", ".jpg":"image/jpeg", ".txt":"text/plain" };
 const server = createServer(async (req, res) => {
   try {
@@ -23,6 +24,53 @@ await new Promise(resolveServer => server.listen(4173, "127.0.0.1", resolveServe
 const browser = await chromium.launch({ headless: true });
 const errors = [];
 const results = {};
+
+async function loadGalleryImages(page, prefix) {
+  const images = page.locator("#gallery .art-card img");
+  const count = await images.count();
+  const lazyCount = await images.evaluateAll(nodes => nodes.filter(img => img.loading === "lazy").length);
+  results[prefix + "GalleryImageCount"] = count;
+  results[prefix + "LazyImageCount"] = lazyCount;
+  if (count !== 14 || lazyCount !== 14) {
+    throw new Error(prefix + " gallery should contain 14 lazy-loaded product images; found " + count + " images and " + lazyCount + " lazy attributes.");
+  }
+  for (let i = 0; i < count; i++) {
+    const image = images.nth(i);
+    await image.scrollIntoViewIfNeeded();
+    await page.waitForFunction(img => img.complete && img.naturalWidth > 0, await image.elementHandle(), { timeout: 15000 });
+  }
+  const states = await images.evaluateAll(nodes => nodes.map(img => ({
+    loaded: img.complete && img.naturalWidth > 0,
+    currentSrc: img.currentSrc
+  })));
+  results[prefix + "GalleryImagesLoaded"] = states.every(item => item.loaded);
+  results[prefix + "ResponsiveWebpImagesUsed"] = states.filter(item => item.currentSrc.includes("/Ta3liii9a_Posters/optimized/")).length;
+  if (!results[prefix + "GalleryImagesLoaded"]) throw new Error(prefix + " gallery contains an image that did not load after being scrolled into view.");
+  if (results[prefix + "ResponsiveWebpImagesUsed"] !== 10) {
+    throw new Error(prefix + " browser did not select responsive WebP sources for all ten optimized products: " + results[prefix + "ResponsiveWebpImagesUsed"]);
+  }
+}
+
+async function mockCloudinaryUpload(page, resultKey) {
+  await page.route("https://api.cloudinary.com/v1_1/lnp5bkml/image/upload", async route => {
+    const body = (route.request().postDataBuffer() || Buffer.from("")).toString("utf8");
+    results[resultKey] = {
+      requestIntercepted: true,
+      hasFile: body.includes("filename="),
+      hasUploadPreset: body.includes("upload_preset") && body.includes("it7anihc"),
+      hasAssetFolder: body.includes("ta3liii9a/custom-posters")
+    };
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        secure_url: "https://res.cloudinary.com/lnp5bkml/image/upload/v1/qa/custom-poster.jpg",
+        asset_folder: "ta3liii9a/custom-posters",
+        public_id: "qa/custom-poster"
+      })
+    });
+  });
+}
 try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   desktop.on("pageerror", error => errors.push("desktop pageerror: " + error.message));
@@ -35,15 +83,13 @@ try {
   await desktop.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   await desktop.evaluate(() => document.fonts.ready);
   await desktop.locator("#gallery").scrollIntoViewIfNeeded();
-  await desktop.waitForTimeout(700);
+  await loadGalleryImages(desktop, "desktop");
   await desktop.locator("#story").scrollIntoViewIfNeeded();
   await desktop.waitForTimeout(500);
   await desktop.evaluate(() => window.scrollTo(0, 0));
   await desktop.waitForTimeout(350);
   results.desktopProducts = await desktop.locator(".art-card").count();
   results.desktopImages = await desktop.locator("img").evaluateAll(imgs => imgs.map(img => ({src:img.currentSrc,loaded:img.complete && img.naturalWidth > 0})));
-  results.desktopGalleryImagesLoaded = await desktop.locator("#gallery .art-card img").evaluateAll(imgs => imgs.length === 14 && imgs.every(img => img.complete && img.naturalWidth > 0));
-  if (!results.desktopGalleryImagesLoaded) throw new Error("One or more of the 14 gallery images did not load.");
   if (results.desktopProducts !== 14) throw new Error("Desktop product count is not fourteen.");
   await desktop.locator('[data-filter="sport"]').click();
   results.sportFilterCount = await desktop.locator(".art-card:visible").count();
@@ -106,7 +152,7 @@ try {
   await desktop.screenshot({ path:"artifacts/preview/desktop-custom-order.png" });
   results.customSectionHeading = await desktop.locator("#custom-order-title").innerText();
   results.customPosterSizeOptions = await desktop.locator("#customSize option").count();
-  if (!results.customSectionHeading.includes("MAKE IT") || results.customPosterSizeOptions !== 7) throw new Error("Custom poster section heading or size options are missing.");
+  if (!results.customSectionHeading.includes("بوسترك.") || results.customPosterSizeOptions !== 7) throw new Error("Custom poster section heading or size options are missing.");
   await desktop.locator("#customImage").setInputFiles("Ta3liii9a_Posters/01_Crimson_Porsche_911_Studio.jpg");
   results.customImagePreviewVisible = await desktop.locator("#customPreview").isVisible();
   if (!results.customImagePreviewVisible) throw new Error("Custom image preview did not appear after selecting a file.");
@@ -115,16 +161,17 @@ try {
   await desktop.locator("#customPhone").fill("+212 600 123 456");
   await desktop.locator("#customSize").selectOption({ label:"A3 — 29.7 × 42 cm" });
   await desktop.locator("#customNotes").fill("Matte finish please");
-  const cloudinaryResponsePromise = desktop.waitForResponse(response => response.url().includes("api.cloudinary.com/v1_1/lnp5bkml/image/upload"), { timeout:65000 });
+  await mockCloudinaryUpload(desktop, "cloudinaryMockRequest");
+  const cloudinaryResponsePromise = desktop.waitForResponse(response => response.url().includes("api.cloudinary.com/v1_1/lnp5bkml/image/upload"), { timeout:15000 });
   await desktop.locator("#customSubmit").click();
   const cloudinaryResponse = await cloudinaryResponsePromise;
   const cloudinaryResult = await cloudinaryResponse.json();
-  results.realCloudinaryUploadPassed = cloudinaryResponse.ok() && !!cloudinaryResult.secure_url && cloudinaryResult.secure_url.startsWith("https://res.cloudinary.com/lnp5bkml/");
+  results.mockCloudinaryUploadPassed = cloudinaryResponse.ok() && !!cloudinaryResult.secure_url && cloudinaryResult.secure_url.startsWith("https://res.cloudinary.com/lnp5bkml/");
   results.cloudinaryAssetFolder = cloudinaryResult.asset_folder || null;
-  if (!results.realCloudinaryUploadPassed) throw new Error("Real Cloudinary upload failed: " + JSON.stringify(cloudinaryResult.error || cloudinaryResult));
+  if (!results.mockCloudinaryUploadPassed || !results.cloudinaryMockRequest?.hasFile || !results.cloudinaryMockRequest?.hasUploadPreset || !results.cloudinaryMockRequest?.hasAssetFolder) throw new Error("Mocked Cloudinary upload request/response validation failed: " + JSON.stringify({request:results.cloudinaryMockRequest,response:cloudinaryResult}));
   await desktop.waitForURL(url => url.hostname === "wa.me", { timeout:10000 });
   results.customWhatsAppDataPassed = ["QA Customer","Fes","+212 600 123 456","A3","Matte finish please","https://res.cloudinary.com/lnp5bkml/","press Send"].every(part => results.customWhatsAppMessage.includes(part));
-  if (!results.realCloudinaryUploadPassed || !results.customWhatsAppDataPassed) throw new Error("Custom poster upload/WhatsApp hand-off QA failed.");
+  if (!results.mockCloudinaryUploadPassed || !results.customWhatsAppDataPassed) throw new Error("Custom poster upload/WhatsApp hand-off QA failed.");
 
 
   const mobile = await browser.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true });
@@ -133,14 +180,8 @@ try {
   await mobile.goto("http://127.0.0.1:4173/", { waitUntil:"domcontentloaded" });
   await mobile.evaluate(() => document.fonts.ready);
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
-  await mobile.waitForTimeout(650);
-  await mobile.locator("#story").scrollIntoViewIfNeeded();
-  await mobile.waitForTimeout(400);
-  await mobile.locator("#gallery").scrollIntoViewIfNeeded();
-  await mobile.waitForTimeout(300);
+  await loadGalleryImages(mobile, "mobile");
   results.mobileProducts = await mobile.locator(".art-card").count();
-  results.mobileGalleryImagesLoaded = await mobile.locator("#gallery .art-card img").evaluateAll(imgs => imgs.length === 14 && imgs.every(img => img.complete && img.naturalWidth > 0));
-  if (!results.mobileGalleryImagesLoaded) throw new Error("One or more mobile gallery images did not load.");
   results.mobileOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   results.mobileTouchAction = await mobile.locator(".art-hit").first().evaluate(el => getComputedStyle(el).touchAction);
   results.mobileTouchRotation = await mobile.locator(".art-card").first().locator(".art-frame").evaluate(el => {
@@ -177,12 +218,13 @@ try {
     results.mobileCustomWhatsAppMessage = url.searchParams.get("text") || "";
     await route.fulfill({ status:200, contentType:"text/html", body:"<title>Mobile QA WhatsApp hand-off</title>" });
   });
-  const mobileCloudinaryPromise = mobile.waitForResponse(response => response.url().includes("api.cloudinary.com/v1_1/lnp5bkml/image/upload"), { timeout:65000 });
+  await mockCloudinaryUpload(mobile, "mobileCloudinaryMockRequest");
+  const mobileCloudinaryPromise = mobile.waitForResponse(response => response.url().includes("api.cloudinary.com/v1_1/lnp5bkml/image/upload"), { timeout:15000 });
   await mobile.locator("#customSubmit").click();
   const mobileCloudinaryResponse = await mobileCloudinaryPromise;
   const mobileCloudinaryResult = await mobileCloudinaryResponse.json();
-  results.mobileRealCloudinaryUploadPassed = mobileCloudinaryResponse.ok() && !!mobileCloudinaryResult.secure_url && mobileCloudinaryResult.secure_url.startsWith("https://res.cloudinary.com/lnp5bkml/");
-  if (!results.mobileRealCloudinaryUploadPassed) throw new Error("Mobile real Cloudinary upload failed: " + JSON.stringify(mobileCloudinaryResult.error || mobileCloudinaryResult));
+  results.mobileMockCloudinaryUploadPassed = mobileCloudinaryResponse.ok() && !!mobileCloudinaryResult.secure_url && mobileCloudinaryResult.secure_url.startsWith("https://res.cloudinary.com/lnp5bkml/");
+  if (!results.mobileMockCloudinaryUploadPassed || !results.mobileCloudinaryMockRequest?.hasFile || !results.mobileCloudinaryMockRequest?.hasUploadPreset || !results.mobileCloudinaryMockRequest?.hasAssetFolder) throw new Error("Mobile mocked Cloudinary upload request/response validation failed: " + JSON.stringify({request:results.mobileCloudinaryMockRequest,response:mobileCloudinaryResult}));
   await mobile.waitForURL(url => url.hostname === "wa.me", { timeout:10000 });
   results.mobileWhatsAppDataPassed = ["Mobile QA Customer","Fes","+212 600 123 456","A4","Mobile upload test","https://res.cloudinary.com/lnp5bkml/","press Send"].every(part => results.mobileCustomWhatsAppMessage.includes(part));
   if (!results.mobileWhatsAppDataPassed) throw new Error("Mobile WhatsApp data hand-off failed.");
@@ -195,9 +237,16 @@ try {
   const reduced = await browser.newPage({ viewport:{width:1280,height:800}, reducedMotion:"reduce" });
   await reduced.goto("http://127.0.0.1:4173/", { waitUntil:"domcontentloaded" });
   results.reducedMotion = await reduced.locator(".reveal").first().evaluate(el => getComputedStyle(el).opacity === "1");
-  if (errors.length) throw new Error(errors.join("\n"));
   results.consoleErrors = errors;
+  if (errors.length) throw new Error(errors.join("\n"));
+  await writeFile("artifacts/preview/results.json", JSON.stringify(results, null, 2));
   console.log(JSON.stringify(results, null, 2));
+} catch (error) {
+  results.failure = error.message;
+  results.consoleErrors = errors;
+  await writeFile("artifacts/preview/results.json", JSON.stringify(results, null, 2));
+  console.error(JSON.stringify(results, null, 2));
+  throw error;
 } finally {
   await browser.close();
   server.close();
