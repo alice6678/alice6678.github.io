@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alice6678.github.io/sitemap.xml
+Sitemap: https://ta3liii9a.netlify.app/sitemap.xml
