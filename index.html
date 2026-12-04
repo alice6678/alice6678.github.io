@@ -434,7 +434,7 @@ a{color:inherit}button{font:inherit}
  var dialogImage=document.getElementById("dialogImage");
  function openProduct(id){
   var p=products.find(function(item){return item.id===Number(id);});if(!p)return;
-  if(/\\.jpg$/i.test(p.image)){dialogImage.onerror=null;dialogImage.src="/"+p.image;}else{dialogImage.onerror=function(){dialogImage.onerror=null;dialogImage.src="/"+p.image;};dialogImage.src="/"+p.image.replace(".png",".webp");}dialogImage.alt="بوستر "+p.name;
+  if(/\.jpg$/i.test(p.image)){dialogImage.onerror=null;dialogImage.src="/"+p.image;}else{dialogImage.onerror=function(){dialogImage.onerror=null;dialogImage.src="/"+p.image;};dialogImage.src="/"+p.image.replace(".png",".webp");}dialogImage.alt="بوستر "+p.name;
   dialogImage.closest(".art-frame").style.aspectRatio=p.ratio||"3 / 4";
   document.getElementById("dialogTitle").textContent=p.name;
   document.getElementById("dialogDescription").textContent=p.desc;
