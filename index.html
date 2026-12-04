@@ -690,9 +690,9 @@ a{color:inherit}button{font:inherit}
    The outer frame ratio compensates for the gold-shell inset, so the inner aperture
    matches the source ratio instead of exposing a black mat or forcing a crop. */
 .hero-frame .frame-shell{box-shadow:inset 0 0 0 1px rgba(255,244,213,.8),0 0 0 1px #6d522c}
-.hero-frame .frame-mat{padding:0;background:transparent;box-shadow:none}
+.hero-frame .frame-mat{padding:0;background:transparent;box-shadow:none;aspect-ratio:2 / 3;width:auto;height:100%;max-width:100%;margin-inline:auto}
 .hero-frame .frame-mat picture{display:block;width:100%;height:100%;overflow:hidden}
-.hero-frame .frame-mat img{display:block;width:100%;height:100%;margin:0;object-fit:cover;object-position:center;transform:none;background:transparent;box-shadow:none}
+.hero-frame .frame-mat img{display:block;width:100%;height:100%;margin:0;object-fit:contain;object-position:center;transform:none;background:transparent;box-shadow:none}
 /* Artwork-specific framing corrections — preserve source files and 3D interactions. */
 /* Legacy framed mockups (IDs 2–5) include a white canvas outside the photographed black frame.
    Crop only that outer canvas so the black frame integrates with the gallery's gold/black frame. */
