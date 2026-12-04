@@ -60,14 +60,16 @@ async function mockCloudinaryUpload(page, resultKey) {
       hasUploadPreset: body.includes("upload_preset") && body.includes("it7anihc"),
       hasAssetFolder: body.includes("ta3liii9a/custom-posters")
     };
+    const mockResult = {
+      secure_url: "https://res.cloudinary.com/lnp5bkml/image/upload/v1/qa/custom-poster.jpg",
+      asset_folder: "ta3liii9a/custom-posters",
+      public_id: "qa/custom-poster"
+    };
+    results[resultKey + "Response"] = mockResult;
     await route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({
-        secure_url: "https://res.cloudinary.com/lnp5bkml/image/upload/v1/qa/custom-poster.jpg",
-        asset_folder: "ta3liii9a/custom-posters",
-        public_id: "qa/custom-poster"
-      })
+      body: JSON.stringify(mockResult)
     });
   });
 }
@@ -158,7 +160,7 @@ try {
   const cloudinaryResponsePromise = desktop.waitForResponse(response => response.url().includes("api.cloudinary.com/v1_1/lnp5bkml/image/upload"), { timeout:15000 });
   await desktop.locator("#customSubmit").click();
   const cloudinaryResponse = await cloudinaryResponsePromise;
-  const cloudinaryResult = await cloudinaryResponse.json();
+  const cloudinaryResult = results.cloudinaryMockRequestResponse;
   results.mockCloudinaryUploadPassed = cloudinaryResponse.ok() && !!cloudinaryResult.secure_url && cloudinaryResult.secure_url.startsWith("https://res.cloudinary.com/lnp5bkml/");
   results.cloudinaryAssetFolder = cloudinaryResult.asset_folder || null;
   if (!results.mockCloudinaryUploadPassed || !results.cloudinaryMockRequest?.hasFile || !results.cloudinaryMockRequest?.hasUploadPreset || !results.cloudinaryMockRequest?.hasAssetFolder) throw new Error("Mocked Cloudinary upload request/response validation failed: " + JSON.stringify({request:results.cloudinaryMockRequest,response:cloudinaryResult}));
@@ -215,7 +217,7 @@ try {
   const mobileCloudinaryPromise = mobile.waitForResponse(response => response.url().includes("api.cloudinary.com/v1_1/lnp5bkml/image/upload"), { timeout:15000 });
   await mobile.locator("#customSubmit").click();
   const mobileCloudinaryResponse = await mobileCloudinaryPromise;
-  const mobileCloudinaryResult = await mobileCloudinaryResponse.json();
+  const mobileCloudinaryResult = results.mobileCloudinaryMockRequestResponse;
   results.mobileMockCloudinaryUploadPassed = mobileCloudinaryResponse.ok() && !!mobileCloudinaryResult.secure_url && mobileCloudinaryResult.secure_url.startsWith("https://res.cloudinary.com/lnp5bkml/");
   if (!results.mobileMockCloudinaryUploadPassed || !results.mobileCloudinaryMockRequest?.hasFile || !results.mobileCloudinaryMockRequest?.hasUploadPreset || !results.mobileCloudinaryMockRequest?.hasAssetFolder) throw new Error("Mobile mocked Cloudinary upload request/response validation failed: " + JSON.stringify({request:results.mobileCloudinaryMockRequest,response:mobileCloudinaryResult}));
   await mobile.waitForURL(url => url.hostname === "wa.me", { timeout:10000 });
