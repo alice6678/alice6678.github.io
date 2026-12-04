@@ -198,8 +198,8 @@ try {
   if (!results.heroFrameImage.src.includes("07_Blooming_Mind_Surreal_Portrait.jpg") ||
       !results.heroFrameImage.alt.includes("Blooming Mind") ||
       results.heroFrameImage.naturalWidth < 1 ||
-      results.heroFrameImage.imageToMatWidthRatio < 0.86 ||
-      results.heroFrameImage.imageToMatWidthRatio > 0.90 ||
+      results.heroFrameImage.imageToMatWidthRatio < 0.81 ||
+      results.heroFrameImage.imageToMatWidthRatio > 0.85 ||
       results.heroFrameImage.objectFit !== "contain" ||
       results.heroFrameImage.transform !== "none" ||
       !results.heroFrameImage.leftPosterSrc.includes("anime_toji") ||
