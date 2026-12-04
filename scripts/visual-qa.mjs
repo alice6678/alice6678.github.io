@@ -85,10 +85,16 @@ try {
     await desktop.mouse.move(rect.x + rect.width * .68, rect.y + rect.height * .5, { steps: 5 });
     await desktop.mouse.up();
     const angle = await frame.evaluate(el => Number(el.dataset.angle || "0"));
-    if (!angle) results.allFourFramesRespond = false;
+    if (!angle) results.allGalleryFramesRespond = false;
     if (i === 0) results.desktopTiltResponds = !!angle;
   }
-  results.desktopDragFailureCount = results.allFourFramesRespond ? 0 : 1; // Report this existing interaction check without blocking the independent custom-order upload QA.
+  if (!results.desktopTiltResponds || !results.allGalleryFramesRespond) {
+    throw new Error("Desktop drag rotation failed: " + JSON.stringify({
+      firstFrameResponded: results.desktopTiltResponds,
+      allGalleryFramesRespond: results.allGalleryFramesRespond
+    }));
+  }
+  results.desktopDragFailureCount = 0;
   await desktop.evaluate(() => window.scrollTo(0, 0));
   await desktop.waitForTimeout(350);
   await desktop.screenshot({ path:"artifacts/preview/desktop-hero.png" });
