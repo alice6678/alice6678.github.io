@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 
 const root = process.cwd();
 await mkdir("artifacts/preview", { recursive: true });
-const mime = { ".html":"text/html; charset=utf-8", ".png":"image/png", ".webp":"image/webp", ".svg":"image/svg+xml", ".jpg":"image/jpeg", ".txt":"text/plain" };
+const mime = { ".html":"text/html; charset=utf-8", ".png":"image/png", ".webp":"image/webp", ".svg":"image/svg+xml", ".jpg":"image/jpeg", ".txt":"text/plain", ".xml":"application/xml" };
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
@@ -83,7 +83,7 @@ try {
     await route.fulfill({ status:200, contentType:"text/html", body:"<title>Mock WhatsApp hand-off</title>" });
   });
   await desktop.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
-  await desktop.evaluate(() => document.fonts.ready);
+  await desktop.evaluate(() => document.fonts.ready);\n  await runSeoChecks(desktop, "desktop");
   await desktop.locator("#gallery").scrollIntoViewIfNeeded();
   await loadGalleryImages(desktop, "desktop");
   await desktop.locator("#story").scrollIntoViewIfNeeded();
@@ -173,7 +173,7 @@ try {
   mobile.on("pageerror", error => errors.push("mobile pageerror: " + error.message));
   mobile.on("console", message => { if (message.type() === "error") errors.push("mobile console: " + message.text()); });
   await mobile.goto("http://127.0.0.1:4173/", { waitUntil:"domcontentloaded" });
-  await mobile.evaluate(() => document.fonts.ready);
+  await mobile.evaluate(() => document.fonts.ready);\n  await runSeoChecks(mobile, "mobile");
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
   await loadGalleryImages(mobile, "mobile");
   results.mobileProducts = await mobile.locator(".art-card").count();
