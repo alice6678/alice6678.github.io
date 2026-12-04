@@ -1059,7 +1059,7 @@ document.addEventListener("submit", function(event) {
    customMessage("Preparing an optimized copy. Original dimensions will be preserved…","");
    try{
     var bitmap=await createImageBitmap(original,{imageOrientation:"from-image"});
-    var canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;
+    var printWidth=bitmap.width,printHeight=bitmap.height;var canvas=document.createElement("canvas");canvas.width=printWidth;canvas.height=printHeight;
     var context=canvas.getContext("2d",{alpha:true,willReadFrequently:original.type==="image/png"});
     if(!context)throw new Error("Canvas is unavailable");
     context.drawImage(bitmap,0,0);
@@ -1087,9 +1087,9 @@ document.addEventListener("submit", function(event) {
     preparedOriginal=original;
     var reduction=original.size?Math.max(0,Math.round((1-preparedFile.size/original.size)*100)):0;
     progressSize.textContent=formatUploadBytes(original.size)+" → "+formatUploadBytes(preparedFile.size);
-    progressStage.textContent="Image ready · "+canvas.width+" × "+canvas.height;
+    progressStage.textContent="Image ready · "+printWidth+" × "+printHeight;
     customMessage("Image prepared for upload: "+formatUploadBytes(original.size)+" → "+formatUploadBytes(preparedFile.size)+(reduction?" ("+reduction+"% smaller)":" (original retained)")+". Print dimensions preserved.","");
-    ta3Track("custom_image_prepared",{original_bytes:original.size,prepared_bytes:preparedFile.size,reduction_percent:reduction,mime_type:outputType,print_width:bitmap.width,print_height:bitmap.height,transparency_preserved:hasTransparency});
+    ta3Track("custom_image_prepared",{original_bytes:original.size,prepared_bytes:preparedFile.size,reduction_percent:reduction,mime_type:outputType,print_width:printWidth,print_height:printHeight,transparency_preserved:hasTransparency});
     return preparedFile;
    }catch(error){
     // A failed browser-side conversion must never discard or block the original image.
