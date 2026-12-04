@@ -596,7 +596,7 @@ a{color:inherit}button{font:inherit}
  document.querySelectorAll(".art-mat img,.frame-mat img").forEach(function(img){img.draggable=false;});
 
  // Custom poster request: unsigned Cloudinary upload, then WhatsApp hand-off.
- window.TA3LII9A_CLOUDINARY = window.TA3LII9A_CLOUDINARY || { cloudName: "", uploadPreset: "" };
+ window.TA3LII9A_CLOUDINARY = window.TA3LII9A_CLOUDINARY || { cloudName: "lnp5bkml", uploadPreset: "it7anihc" };
  var customForm=document.getElementById("customPosterForm");
  if(customForm){
   var customFile=document.getElementById("customImage");
@@ -607,11 +607,14 @@ a{color:inherit}button{font:inherit}
   var customSubmit=document.getElementById("customSubmit");
   var previewUrl=null;
   function customMessage(message,state){customStatus.textContent=message;customStatus.dataset.state=state||"";}
-  function clearCustomImage(){customFile.value="";customPreview.hidden=true;customPreviewImage.removeAttribute("src");customFileName.textContent="";if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}}
+  function clearCustomImage(){
+   customFile.value="";customPreview.hidden=true;customPreviewImage.removeAttribute("src");customFileName.textContent="";
+   if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
+  }
   customFile.addEventListener("change",function(){
    var file=customFile.files&&customFile.files[0];
    if(!file){clearCustomImage();return;}
-   if(!/^image\/(jpeg|png|webp)$/.test(file.type)){clearCustomImage();customMessage("Please choose a JPG, PNG or WEBP image.","error");return;}
+   if(!/^image\/(jpeg|png|webp)$/.test(file.type)){clearCustomImage();customMessage("Unsupported file type. Please choose a JPG, PNG or WEBP image.","error");return;}
    if(file.size>12*1024*1024){clearCustomImage();customMessage("This image is larger than 12 MB. Please choose a smaller file.","error");return;}
    if(previewUrl)URL.revokeObjectURL(previewUrl);
    previewUrl=URL.createObjectURL(file);customPreviewImage.src=previewUrl;customFileName.textContent=file.name;customPreview.hidden=false;
@@ -622,20 +625,35 @@ a{color:inherit}button{font:inherit}
    event.preventDefault();
    if(!customForm.reportValidity())return;
    var file=customFile.files&&customFile.files[0];
-   if(!file){customMessage("Please upload your image before submitting.","error");customFile.focus();return;}
+   if(!file){customMessage("Please choose an image before submitting.","error");customFile.focus();return;}
    var cloud=window.TA3LII9A_CLOUDINARY||{};
-   if(!cloud.cloudName||!cloud.uploadPreset){customMessage("Custom image upload is not connected yet. Please contact Ta3liii9a on WhatsApp while setup is completed.","error");return;}
-   var data=new FormData();data.append("file",file);data.append("upload_preset",cloud.uploadPreset);data.append("folder","ta3liii9a/custom-posters");
-   customSubmit.disabled=true;customSubmit.querySelector("span").textContent="Uploading image…";customMessage("Uploading your image securely. Please keep this page open.","");
+   if(!cloud.cloudName||!cloud.uploadPreset){customMessage("Image upload is temporarily unavailable. Please contact us on WhatsApp.","error");return;}
+   var values={name:document.getElementById("customName").value.trim(),city:document.getElementById("customCity").value.trim(),phone:document.getElementById("customPhone").value.trim(),size:document.getElementById("customSize").value,notes:document.getElementById("customNotes").value.trim()};
+   var data=new FormData();data.append("file",file);data.append("upload_preset",cloud.uploadPreset);
+   // Dynamic Folder mode: asset_folder controls the Media Library location without changing the delivery URL.
+   data.append("asset_folder","ta3liii9a/custom-posters");
+   data.append("tags","ta3liii9a_custom_poster");
+   customSubmit.disabled=true;customSubmit.querySelector("span").textContent="Uploading image…";
+   customMessage("Uploading your image to Cloudinary. Please keep this page open.","");
+   var controller=new AbortController();var timeout=setTimeout(function(){controller.abort();},60000);
    try{
-    var response=await fetch("https://api.cloudinary.com/v1_1/"+encodeURIComponent(cloud.cloudName)+"/image/upload",{method:"POST",body:data});
-    var result=await response.json();
-    if(!response.ok||!result.secure_url)throw new Error(result.error&&result.error.message?result.error.message:"Image upload failed. Please try again.");
-    var values={name:document.getElementById("customName").value.trim(),city:document.getElementById("customCity").value.trim(),phone:document.getElementById("customPhone").value.trim(),size:document.getElementById("customSize").value,notes:document.getElementById("customNotes").value.trim()};
-    var message=["Hello Ta3liii9a, I would like to order a custom poster.","Full Name: "+values.name,"City: "+values.city,"Phone / WhatsApp: "+values.phone,"Poster Size: "+values.size,"Additional Notes: "+(values.notes||"None"),"Uploaded Image: "+result.secure_url,"","Please note: I will press Send in WhatsApp to complete this request."].join("\n");
-    customMessage("Image uploaded. WhatsApp is opening — press Send there to complete your request. Your request has not been sent yet.","success");
+    var response=await fetch("https://api.cloudinary.com/v1_1/"+encodeURIComponent(cloud.cloudName)+"/image/upload",{method:"POST",body:data,signal:controller.signal});
+    var result;
+    try{result=await response.json();}catch(parseError){throw new Error("Cloudinary returned an unreadable response. Please try again.");}
+    if(!response.ok||!result||!result.secure_url){
+     var detail=result&&result.error&&result.error.message?result.error.message:"Upload failed (HTTP "+response.status+").";
+     throw new Error(detail);
+    }
+    if(!/^https:\/\/res\.cloudinary\.com\//i.test(result.secure_url))throw new Error("Cloudinary did not return a valid secure image link. Please try again.");
+    var message=["Hello Ta3liii9a, I would like to order a custom poster.","Full Name: "+values.name,"City: "+values.city,"Phone / WhatsApp: "+values.phone,"Poster Size: "+values.size,"Additional Notes: "+(values.notes||"None"),"Uploaded Image: "+result.secure_url,"","My image has been uploaded. I understand I must press Send in WhatsApp to complete this request."].join("\n");
+    customMessage("Image uploaded successfully. WhatsApp is opening — press Send there to complete your request. Nothing has been sent to Ta3liii9a yet.","success");
     window.location.assign("https://wa.me/212658836033?text="+encodeURIComponent(message));
-   }catch(error){customMessage(error.message||"Something went wrong while uploading. Please try again.","error");customSubmit.disabled=false;customSubmit.querySelector("span").textContent="Submit Request";}
+   }catch(error){
+    if(error&&error.name==="AbortError")customMessage("The upload took too long. Check your connection and try again.","error");
+    else if(error instanceof TypeError)customMessage("Could not connect to Cloudinary. Check your internet connection and try again.","error");
+    else customMessage((error&&error.message)||"Something went wrong while uploading. Please try again.","error");
+    customSubmit.disabled=false;customSubmit.querySelector("span").textContent="Submit Request";
+   }finally{clearTimeout(timeout);}
   });
  }
 })();
