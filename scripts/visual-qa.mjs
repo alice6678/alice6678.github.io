@@ -42,7 +42,7 @@ try {
   await desktop.evaluate(() => document.fonts.ready);
   await desktop.locator("#gallery").scrollIntoViewIfNeeded();
   await desktop.waitForTimeout(700);
-  await desktop.locator("#contact").scrollIntoViewIfNeeded();
+  await desktop.locator("#story").scrollIntoViewIfNeeded();
   await desktop.waitForTimeout(500);
   await desktop.evaluate(() => window.scrollTo(0, 0));
   await desktop.waitForTimeout(350);
@@ -101,7 +101,7 @@ try {
   await desktop.locator("#gallery").scrollIntoViewIfNeeded();
   await desktop.waitForTimeout(450);
   await desktop.screenshot({ path:"artifacts/preview/desktop-gallery.png" });
-  await desktop.locator("#contact").scrollIntoViewIfNeeded();
+  await desktop.locator("#story").scrollIntoViewIfNeeded();
   await desktop.waitForTimeout(350);
   await desktop.screenshot({ path:"artifacts/preview/desktop-custom-order.png" });
   results.customSectionHeading = await desktop.locator("#custom-order-title").innerText();
@@ -130,7 +130,7 @@ try {
   await mobile.evaluate(() => document.fonts.ready);
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(650);
-  await mobile.locator("#contact").scrollIntoViewIfNeeded();
+  await mobile.locator("#story").scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(400);
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(300);
@@ -154,7 +154,7 @@ try {
   await mobile.locator("#gallery").scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(450);
   await mobile.screenshot({ path:"artifacts/preview/mobile-gallery.png" });
-  await mobile.locator("#contact").scrollIntoViewIfNeeded();
+  await mobile.locator("#story").scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(350);
   results.mobileCustomFormVisible = await mobile.locator("#customPosterForm").isVisible();
   results.mobileCustomFormWidth = await mobile.locator("#customPosterForm").evaluate(el => Math.round(el.getBoundingClientRect().width));
