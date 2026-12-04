@@ -701,6 +701,12 @@ a{color:inherit}button{font:inherit}
 .art-card[data-id="5"] .art-mat img,
 .hero-frame .frame-mat img,
 .side-frame .frame-mat img{transform:scale(1.075);transform-origin:center}
+/* FRIEREN: remove the dark inner mat while retaining the gold outer frame. */
+.art-card[data-id="9"] .art-mat,
+.dialog-art .art-frame.is-frieren .art-mat{padding:0;overflow:hidden;background:transparent;box-shadow:none}
+.art-card[data-id="9"] .art-mat img,
+.dialog-art .art-frame.is-frieren .art-mat img{object-fit:cover;object-position:center;transform:none;background:transparent;box-shadow:none}
+
 /* DUCKWORTH is 2400×3212: show the complete artwork and all typography without cropping. */
 .art-card[data-id="8"] .art-mat{padding:0;overflow:hidden}
 .art-card[data-id="8"] .art-mat img{object-fit:contain;object-position:center;transform:none;background:#15130e}
@@ -981,7 +987,7 @@ document.addEventListener("submit", function(event) {
  function openProduct(id){
   var p=products.find(function(item){return item.id===Number(id);});if(!p)return;
   if(/\.jpg$/i.test(p.image)){dialogImage.onerror=null;dialogImage.src="/"+p.image;}else{dialogImage.onerror=function(){dialogImage.onerror=null;dialogImage.src="/"+p.image;};dialogImage.src="/"+p.image.replace(".png",".webp");}dialogImage.alt="بوستر "+p.name;
-  var dialogFrame=dialogImage.closest(".art-frame");dialogFrame.style.aspectRatio=p.ratio||"3 / 4";dialogFrame.classList.toggle("is-duckworth",p.id===8);
+  var dialogFrame=dialogImage.closest(".art-frame");dialogFrame.style.aspectRatio=p.ratio||"3 / 4";dialogFrame.classList.toggle("is-duckworth",p.id===8);dialogFrame.classList.toggle("is-frieren",p.id===9);
   document.getElementById("dialogTitle").textContent=p.name;
   document.getElementById("dialogDescription").textContent=p.desc;
   document.getElementById("dialogKicker").textContent="ARTWORK "+p.no+" / "+p.label.toUpperCase();
